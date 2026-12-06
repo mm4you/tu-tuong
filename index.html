@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;1,400&amp;family=Playfair+Display:ital,wght@0,700;1,700&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=aura3" />
+  <link rel="stylesheet" href="style.css?v=aura4" />
 </head>
 <body>
   <div id="viewport">
@@ -96,7 +96,39 @@
             <div class="hero-aura-outer"></div>
             <div class="hero-aura-rays"></div>
             <div class="hero-aura-core"></div>
-            <img decoding="async" class="hero-portrait" src="assets/hcm_portrait.webp?v=aura3" alt="Chủ tịch Hồ Chí Minh" />
+            <img decoding="async" class="hero-portrait" src="assets/hcm_portrait.webp?v=aura4" alt="Chủ tịch Hồ Chí Minh" />
+            <div class="hero-base-mist" aria-hidden="true"></div>
+            <img decoding="async" class="hero-base-lotus hero-base-lotus--left" src="assets/lotus_dark.webp" alt="" aria-hidden="true" />
+            <img decoding="async" class="hero-base-lotus hero-base-lotus--right" src="assets/lotus_dark.webp" alt="" aria-hidden="true" />
+            <svg class="hero-base-filigree" viewBox="0 0 460 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="goldFiligree" x1="0" y1="0" x2="460" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#d4a337" stop-opacity="0"/>
+                  <stop offset="22%" stop-color="#f5d980" stop-opacity="0.88"/>
+                  <stop offset="50%" stop-color="#fff4c4" stop-opacity="1"/>
+                  <stop offset="78%" stop-color="#f5d980" stop-opacity="0.88"/>
+                  <stop offset="100%" stop-color="#d4a337" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="cloudGlow" x1="230" y1="15" x2="230" y2="105" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fae08c" stop-opacity="0.28"/>
+                  <stop offset="100%" stop-color="#880d13" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <!-- Soft golden ceremonial cloud wisps cradling lower torso -->
+              <path d="M22 72 C58 52, 92 52, 122 66 C142 48, 178 46, 206 60 C218 52, 242 52, 254 60 C282 46, 318 48, 338 66 C368 52, 402 52, 438 72 C412 88, 376 92, 344 82 C314 96, 268 96, 230 88 C192 96, 146 96, 116 82 C84 92, 48 88, 22 72 Z" fill="url(#cloudGlow)"/>
+              <path d="M36 68 C66 50, 96 52, 120 65 C140 50, 172 48, 196 62" stroke="url(#goldFiligree)" stroke-width="1.35" stroke-linecap="round"/>
+              <path d="M424 68 C394 50, 364 52, 340 65 C320 50, 288 48, 264 62" stroke="url(#goldFiligree)" stroke-width="1.35" stroke-linecap="round"/>
+              <path d="M74 78 C98 67, 124 68, 144 78 C166 66, 194 67, 212 77" stroke="url(#goldFiligree)" stroke-width="1.05" stroke-opacity="0.72" stroke-linecap="round"/>
+              <path d="M386 78 C362 67, 336 68, 316 78 C294 66, 266 67, 248 77" stroke="url(#goldFiligree)" stroke-width="1.05" stroke-opacity="0.72" stroke-linecap="round"/>
+              <!-- Sweeping golden pedestal arc & center ceremonial star -->
+              <path d="M48 86 Q230 112 412 86" stroke="url(#goldFiligree)" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M96 92 Q230 110 364 92" stroke="url(#goldFiligree)" stroke-width="0.9" stroke-opacity="0.65" stroke-linecap="round"/>
+              <!-- Center diamond & star emblem -->
+              <circle cx="230" cy="85" r="11" fill="#4e060a" stroke="#fae08c" stroke-width="1.2"/>
+              <polygon points="230,76.5 232.3,82.1 238.4,82.5 233.7,86.4 235.2,92.3 230,89 224.8,92.3 226.3,86.4 221.6,82.5 227.7,82.1" fill="#fae08c"/>
+              <circle cx="170" cy="91" r="2.2" fill="#fae08c" fill-opacity="0.8"/>
+              <circle cx="290" cy="91" r="2.2" fill="#fae08c" fill-opacity="0.8"/>
+            </svg>
           </div>
           <div class="hero-content">
             <div class="hero-pill anim-up d2">★ &nbsp; Bài thuyết trình chuyên đề</div>

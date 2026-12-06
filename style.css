@@ -1225,6 +1225,56 @@ body.modal-open #viewport {
     drop-shadow(0 0 48px rgba(218, 166, 56, 0.34))
     drop-shadow(0 14px 26px rgba(26, 2, 4, 0.48));
 }
+/* Ceremonial foreground motifs cradling the faded lower torso of Uncle Ho */
+.hero-base-mist {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 470px;
+  height: 150px;
+  margin-left: -235px;
+  background: radial-gradient(
+    ellipse 48% 48% at 50% 62%,
+    rgba(62, 5, 10, 0.82) 0%,
+    rgba(96, 10, 16, 0.44) 46%,
+    rgba(212, 163, 55, 0.12) 72%,
+    transparent 98%
+  );
+  pointer-events: none;
+  z-index: 9;
+}
+.hero-base-lotus {
+  position: absolute;
+  bottom: 10px;
+  height: auto;
+  pointer-events: none;
+  z-index: 10;
+  filter: drop-shadow(0 0 12px rgba(250, 224, 140, 0.36)) drop-shadow(0 6px 14px rgba(28, 2, 4, 0.55));
+}
+.hero-base-lotus--left {
+  width: 162px;
+  left: -14px;
+  opacity: 0.78;
+  transform: rotate(-4deg);
+}
+.hero-base-lotus--right {
+  width: 142px;
+  right: 4px;
+  bottom: 8px;
+  opacity: 0.62;
+  transform: scaleX(-1) rotate(-7deg);
+}
+.hero-base-filigree {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  width: 446px;
+  height: 106px;
+  margin-left: -223px;
+  pointer-events: none;
+  z-index: 11;
+  filter: drop-shadow(0 0 10px rgba(250, 224, 140, 0.42));
+}
 .hero-content {
   display: flex;
   flex-direction: column;
