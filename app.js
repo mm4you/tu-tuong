@@ -31,7 +31,165 @@
     });
   }
 
-  // Trigger Kinetic Chim Lạc Fly-By + Trống Đồng Surge on slide transition
+  // Live 60fps Canvas Golden Embers, Wing-Trails & Drum Spark Burst Engine
+  const transCanvas = document.getElementById('trans-fx');
+  const transCtx = transCanvas ? transCanvas.getContext('2d') : null;
+  let transRaf = null;
+
+  function launchTransParticles(goingForward) {
+    if (!transCtx) return;
+    if (transRaf) cancelAnimationFrame(transRaf);
+
+    const sparks = [];
+    const trail = [];
+    const startTime = performance.now();
+    const duration = 2150;
+    let burst1Done = false;
+    let burst2Done = false;
+
+    function spawnRadialBurst(count, speedMin, speedMax) {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.22;
+        const speed = speedMin + Math.random() * (speedMax - speedMin);
+        sparks.push({
+          x: 640 + Math.cos(angle) * (25 + Math.random() * 45),
+          y: 360 + Math.sin(angle) * (25 + Math.random() * 45),
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          r: 1.4 + Math.random() * 3.1,
+          life: 0,
+          maxLife: 620 + Math.random() * 680,
+          hue: Math.random() > 0.35 ? 'gold' : 'white',
+          drag: 0.968,
+        });
+      }
+    }
+
+    function spawnWingSparks(wx, wy, dir, count) {
+      for (let i = 0; i < count; i++) {
+        sparks.push({
+          x: wx + (Math.random() - 0.5) * 190,
+          y: wy + (Math.random() - 0.5) * 120,
+          vx: -dir * (1.2 + Math.random() * 3.8),
+          vy: (Math.random() - 0.42) * 2.4,
+          r: 1.2 + Math.random() * 3.4,
+          life: 0,
+          maxLife: 480 + Math.random() * 760,
+          hue: Math.random() > 0.25 ? 'gold' : 'white',
+          drag: 0.982,
+        });
+      }
+    }
+
+    let lastNow = startTime;
+    function frame(now) {
+      const elapsed = now - startTime;
+      const dt = Math.min(34, now - lastNow);
+      lastNow = now;
+      const t = Math.min(1, elapsed / duration);
+
+      transCtx.clearRect(0, 0, 1280, 720);
+      transCtx.globalCompositeOperation = 'lighter';
+
+      // Track approximate Hero Chim Lạc sweeping arc
+      const dir = goingForward ? 1 : -1;
+      const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      const birdX = goingForward ? (-120 + ease * 1580) : (1400 - ease * 1580);
+      const birdY = 470 - ease * 270 - Math.sin(ease * Math.PI) * 58;
+
+      if (t > 0.08 && t < 0.84) {
+        trail.push({ x: birdX, y: birdY, age: 0 });
+        if (trail.length > 34) trail.shift();
+        spawnWingSparks(birdX, birdY, dir, 5);
+      }
+
+      // Twin radial golden drum bursts synced with the expanding shockwave rings
+      if (!burst1Done && elapsed >= 260) {
+        burst1Done = true;
+        spawnRadialBurst(56, 3.2, 8.8);
+      }
+      if (!burst2Done && elapsed >= 560) {
+        burst2Done = true;
+        spawnRadialBurst(48, 2.6, 7.6);
+      }
+
+      // Draw luminous tapered golden ribbon trailing behind Chim Lạc
+      if (trail.length > 3) {
+        for (let i = 1; i < trail.length; i++) {
+          const p0 = trail[i - 1];
+          const p1 = trail[i];
+          const ratio = i / trail.length;
+          const fade = Math.max(0, 1 - t * 1.12);
+          transCtx.beginPath();
+          transCtx.moveTo(p0.x, p0.y);
+          transCtx.lineTo(p1.x, p1.y);
+          transCtx.strokeStyle = `rgba(255, 226, 134, ${(ratio * 0.42 * fade).toFixed(3)})`;
+          transCtx.lineWidth = ratio * 16;
+          transCtx.lineCap = 'round';
+          transCtx.stroke();
+
+          transCtx.beginPath();
+          transCtx.moveTo(p0.x, p0.y - 34);
+          transCtx.lineTo(p1.x, p1.y - 34);
+          transCtx.strokeStyle = `rgba(255, 246, 200, ${(ratio * 0.24 * fade).toFixed(3)})`;
+          transCtx.lineWidth = ratio * 6;
+          transCtx.stroke();
+        }
+      }
+
+      // Update & draw blazing golden embers
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.life += dt;
+        if (s.life >= s.maxLife) {
+          sparks.splice(i, 1);
+          continue;
+        }
+        const p = s.life / s.maxLife;
+        s.vx *= s.drag;
+        s.vy = s.vy * s.drag - 0.015;
+        s.x += s.vx * (dt / 16);
+        s.y += s.vy * (dt / 16);
+
+        const alpha = (1 - p) * (p < 0.15 ? p / 0.15 : 1) * (0.72 + 0.28 * Math.sin(s.life * 0.03));
+        const rad = s.r * (1 - p * 0.45);
+
+        // Soft golden halo
+        const grad = transCtx.createRadialGradient(s.x, s.y, 0, s.x, s.y, rad * 3.6);
+        if (s.hue === 'white') {
+          grad.addColorStop(0, `rgba(255, 253, 240, ${(alpha * 0.95).toFixed(3)})`);
+          grad.addColorStop(0.45, `rgba(255, 224, 128, ${(alpha * 0.55).toFixed(3)})`);
+          grad.addColorStop(1, 'rgba(255, 196, 68, 0)');
+        } else {
+          grad.addColorStop(0, `rgba(255, 236, 158, ${(alpha * 0.92).toFixed(3)})`);
+          grad.addColorStop(0.5, `rgba(232, 168, 44, ${(alpha * 0.46).toFixed(3)})`);
+          grad.addColorStop(1, 'rgba(180, 100, 18, 0)');
+        }
+        transCtx.fillStyle = grad;
+        transCtx.beginPath();
+        transCtx.arc(s.x, s.y, rad * 3.6, 0, Math.PI * 2);
+        transCtx.fill();
+
+        // Crisp bright core
+        transCtx.fillStyle = `rgba(255, 252, 232, ${(alpha * 0.95).toFixed(3)})`;
+        transCtx.beginPath();
+        transCtx.arc(s.x, s.y, rad * 0.72, 0, Math.PI * 2);
+        transCtx.fill();
+      }
+
+      transCtx.globalCompositeOperation = 'source-over';
+      if (elapsed < duration + 250 || sparks.length > 0) {
+        transRaf = requestAnimationFrame(frame);
+      } else {
+        transCtx.clearRect(0, 0, 1280, 720);
+        transRaf = null;
+      }
+    }
+
+    transRaf = requestAnimationFrame(frame);
+  }
+
+  // Trigger Epic Multi-Layer Chim Lạc + Trống Đồng Surge + Embers Transition
   let flightTimer = null;
   function playLacFlyBy(goingForward) {
     if (!lacFlight) return;
@@ -40,11 +198,12 @@
     void lacFlight.offsetWidth;
     lacFlight.classList.add(goingForward ? 'fly-next' : 'fly-prev');
     deck.classList.add('drum-surge');
+    launchTransParticles(goingForward);
     clearTimeout(flightTimer);
     flightTimer = setTimeout(() => {
       lacFlight.classList.remove('fly-next', 'fly-prev');
       deck.classList.remove('drum-surge');
-    }, 2250);
+    }, 2300);
   }
 
   let current = 0;
@@ -194,8 +353,8 @@
       applySwap();
     } else if (!fromOverview) {
       playLacFlyBy(goingForward);
-      // Swap slide cleanly while the darkened crimson veil & glowing Chim Lạc pass center stage
-      switchTimer = setTimeout(applySwap, 420);
+      // Swap slide cleanly at the climax of the Trống Đồng + Chim Lạc + golden flash burst
+      switchTimer = setTimeout(applySwap, 720);
     } else {
       applySwap();
     }

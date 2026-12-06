@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=epic2" />
 </head>
 <body>
   <div id="viewport">
@@ -19,13 +19,23 @@
       <div id="curtain-overlay">
         <div class="curtain-half left"></div>
         <div class="curtain-half right"></div>
+        <div class="curtain-seam-glow"></div>
+        <img class="curtain-seal" src="assets/drum_dark.png" alt="" />
       </div>
 
-      <!-- Kinetic Chim Lạc Fly-By & Darkened Ceremonial Veil Overlay -->
+      <!-- Epic Multi-Layer Ceremonial Transition (Trống Đồng Surge + 3-Depth Chim Lạc Squadron + Live Golden Embers) -->
       <div id="lac-flight" aria-hidden="true">
         <div class="dark-veil"></div>
+        <div class="trans-sunburst"></div>
+        <div class="trans-ring ring-1"></div>
+        <div class="trans-ring ring-2"></div>
+        <img class="trans-drum" src="assets/drum_dark.png" alt="" />
+        <canvas id="trans-fx" width="1280" height="720"></canvas>
+        <img class="lac-layer lac-bg" src="assets/lac_dark.png" alt="" />
+        <img class="lac-layer lac-mid" src="assets/lac_dark.png" alt="" />
+        <img class="lac-layer lac-hero" src="assets/lac_dark.png" alt="" />
         <div class="gold-sweep"></div>
-        <img class="lac-flock" src="assets/lac_dark.png" alt="" />
+        <div class="gold-flash"></div>
       </div>
 
       <!-- ===================================================================
@@ -711,6 +721,6 @@
 
   <div id="lightbox"><img id="lightbox-img" src="" alt="Tư liệu phóng to" /></div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=epic2"></script>
 </body>
 </html>
