@@ -17,7 +17,35 @@
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
   const curtain = document.getElementById('curtain-overlay');
+  const lacFlight = document.getElementById('lac-flight');
   const timerBtn = document.getElementById('btn-timer');
+
+  // Auto-inject ornate crimson-gold corner brackets onto every light inside slide
+  function injectLightCorners() {
+    document.querySelectorAll('.slide--light').forEach((s) => {
+      ['tl', 'tr', 'bl', 'br'].forEach((pos) => {
+        const el = document.createElement('div');
+        el.className = `light-corner ${pos}`;
+        s.appendChild(el);
+      });
+    });
+  }
+
+  // Trigger Kinetic Chim Lạc Fly-By + Trống Đồng Surge on slide transition
+  let flightTimer = null;
+  function playLacFlyBy(goingForward) {
+    if (!lacFlight) return;
+    lacFlight.classList.remove('fly-next', 'fly-prev');
+    deck.classList.remove('drum-surge');
+    void lacFlight.offsetWidth;
+    lacFlight.classList.add(goingForward ? 'fly-next' : 'fly-prev');
+    deck.classList.add('drum-surge');
+    clearTimeout(flightTimer);
+    flightTimer = setTimeout(() => {
+      lacFlight.classList.remove('fly-next', 'fly-prev');
+      deck.classList.remove('drum-surge');
+    }, 1650);
+  }
 
   let current = 0;
 
@@ -136,7 +164,7 @@
     requestAnimationFrame(() => {
       requestAnimationFrame(() => curtain.classList.add('parted'));
     });
-    setTimeout(() => curtain.classList.remove('open', 'parted'), 1350);
+    setTimeout(() => curtain.classList.remove('open', 'parted'), 1750);
   }
 
   // 7. Slide Navigation
@@ -150,6 +178,8 @@
 
     if (!fromOverview && current === 0 && nextIdx === 1) {
       playCurtainReveal();
+    } else {
+      playLacFlyBy(goingForward);
     }
 
     prevSlide.classList.remove('active');
@@ -297,6 +327,7 @@
   });
 
   // Init
+  injectLightCorners();
   populateDrums();
   initGoldDust();
   initTriangleInteraction();
