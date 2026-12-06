@@ -1,7 +1,7 @@
 /* ============================================================================
-   NHÓM 1 — INTERACTIVE WEB PRESENTATION ENGINE
-   Smooth scaling, velvet curtain opening, animated KPI counters,
-   archival zoom lightbox, presenter notes & overview grid.
+   NHÓM 1 — HIGH-PRODUCTION INTERACTIVE PRESENTATION ENGINE
+   Ambient gold dust particles, velvet curtain opening, interactive triangle,
+   animated KPI counters, presenter timer, swipe & lightbox zoom.
    ============================================================================ */
 
 (() => {
@@ -17,18 +17,55 @@
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
   const curtain = document.getElementById('curtain-overlay');
+  const timerBtn = document.getElementById('btn-timer');
 
   let current = 0;
 
-  // 1. Crisp Vector Dong Son Bronze Drum SVG Generator
+  // 1. Ambient Golden Hall Dust Particles (subtle, ceremonial atmosphere on dark slides)
+  function initGoldDust() {
+    const canvas = document.getElementById('gold-dust');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const particles = Array.from({ length: 28 }, () => ({
+      x: Math.random() * 1280,
+      y: Math.random() * 720,
+      r: 0.9 + Math.random() * 2.1,
+      vx: (Math.random() - 0.5) * 0.18,
+      vy: -0.14 - Math.random() * 0.28,
+      a: 0.18 + Math.random() * 0.45,
+      phase: Math.random() * Math.PI * 2,
+    }));
+
+    function draw() {
+      ctx.clearRect(0, 0, 1280, 720);
+      if (deck.classList.contains('is-dark')) {
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.phase += 0.018;
+          if (p.y < -10) { p.y = 730; p.x = Math.random() * 1280; }
+          if (p.x < -10) p.x = 1290;
+          if (p.x > 1290) p.x = -10;
+          const alpha = p.a * (0.55 + 0.45 * Math.sin(p.phase));
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(252, 231, 156, ${alpha.toFixed(3)})`;
+          ctx.fill();
+        });
+      }
+      requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  }
+
+  // 2. Crisp Vector Dong Son Bronze Drum SVG Generator
   function populateDrums() {
     document.querySelectorAll('svg[data-drum]').forEach((svg) => {
-      const stroke = svg.closest('.slide--dark') ? '#f3d47a' : '#b48224';
+      const stroke = svg.closest('.slide--dark') ? '#f6de8a' : '#b48224';
       let parts = [];
       [194, 184, 168, 160, 134, 126, 102, 72].forEach((r) => {
         parts.push(`<circle cx="200" cy="200" r="${r}" fill="none" stroke="${stroke}" stroke-width="1.2"/>`);
       });
-      // Sawtooth band
       let pts = [];
       for (let i = 0; i <= 96; i++) {
         const a = (i / 96) * Math.PI * 2;
@@ -36,12 +73,10 @@
         pts.push(`${(200 + r * Math.cos(a)).toFixed(1)},${(200 + r * Math.sin(a)).toFixed(1)}`);
       }
       parts.push(`<polyline points="${pts.join(' ')}" fill="none" stroke="${stroke}" stroke-width="1"/>`);
-      // Dotted ring
       for (let i = 0; i < 48; i++) {
         const a = (i / 48) * Math.PI * 2;
         parts.push(`<circle cx="${(200 + 147 * Math.cos(a)).toFixed(1)}" cy="${(200 + 147 * Math.sin(a)).toFixed(1)}" r="2.6" fill="none" stroke="${stroke}" stroke-width="1"/>`);
       }
-      // 14-ray Dong Son Sun
       let sun = [];
       for (let i = 0; i < 28; i++) {
         const a = (i / 28) * Math.PI * 2 - Math.PI / 2;
@@ -54,14 +89,27 @@
     });
   }
 
-  // 2. Responsive 16:9 Stage Scaling
+  // 3. Interactive Tam Giác Highlighting (Slide 7)
+  function initTriangleInteraction() {
+    const items = document.querySelectorAll('[data-tri]');
+    items.forEach((el) => {
+      const key = el.dataset.tri;
+      const on = () => items.forEach((x) => x.classList.toggle('is-hl', x.dataset.tri === key));
+      const off = () => items.forEach((x) => x.classList.remove('is-hl'));
+      el.addEventListener('mouseenter', on);
+      el.addEventListener('mouseleave', off);
+      el.addEventListener('click', (e) => { e.stopPropagation(); on(); });
+    });
+  }
+
+  // 4. Responsive 16:9 Stage Scaling
   function fitStage() {
     const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
     deck.style.transform = `scale(${scale})`;
   }
   window.addEventListener('resize', fitStage);
 
-  // 3. Animated KPI Number Counters (Slide 13)
+  // 5. Animated KPI Number Counters (Slide 13)
   function animateCounters(slideEl) {
     slideEl.querySelectorAll('[data-count]').forEach((el) => {
       const target = parseFloat(el.dataset.count);
@@ -72,30 +120,26 @@
         const p = Math.min(1, (now - start) / duration);
         const eased = 1 - Math.pow(1 - p, 4);
         const val = target * eased;
-        if (decimals > 0) {
-          el.textContent = val.toFixed(decimals).replace('.', ',');
-        } else {
-          el.textContent = Math.round(val).toLocaleString('vi-VN');
-        }
+        el.textContent = decimals > 0
+          ? val.toFixed(decimals).replace('.', ',')
+          : Math.round(val).toLocaleString('vi-VN');
         if (p < 1) requestAnimationFrame(tick);
       }
       requestAnimationFrame(tick);
     });
   }
 
-  // 4. Velvet Curtain Opening (Slide 1 -> Slide 2)
+  // 6. Velvet Curtain Opening (Slide 1 -> Slide 2)
   function playCurtainReveal() {
     curtain.classList.remove('parted');
     curtain.classList.add('open');
     requestAnimationFrame(() => {
       requestAnimationFrame(() => curtain.classList.add('parted'));
     });
-    setTimeout(() => {
-      curtain.classList.remove('open', 'parted');
-    }, 1300);
+    setTimeout(() => curtain.classList.remove('open', 'parted'), 1350);
   }
 
-  // 5. Slide Navigation
+  // 7. Slide Navigation
   function goTo(index, fromOverview = false) {
     const nextIdx = Math.max(0, Math.min(total - 1, index));
     if (nextIdx === current && slides[current].classList.contains('active')) return;
@@ -110,7 +154,7 @@
 
     prevSlide.classList.remove('active');
     prevSlide.classList.add(goingForward ? 'exit-left' : 'exit-right');
-    setTimeout(() => prevSlide.classList.remove('exit-left', 'exit-right'), 850);
+    setTimeout(() => prevSlide.classList.remove('exit-left', 'exit-right'), 880);
 
     nextSlide.classList.add('active');
     current = nextIdx;
@@ -119,21 +163,23 @@
   }
 
   function updateUI() {
+    const activeSlide = slides[current];
+    deck.classList.toggle('is-dark', activeSlide.classList.contains('slide--dark'));
     const numStr = String(current + 1).padStart(2, '0');
     counterEl.textContent = `${numStr} / ${total}`;
     progressBar.style.width = `${((current + 1) / total) * 100}%`;
-    notesText.textContent = slides[current].dataset.note || 'Không có ghi chú cho slide này.';
+    notesText.textContent = activeSlide.dataset.note || 'Không có ghi chú cho slide này.';
     history.replaceState(null, '', `#slide-${current + 1}`);
     overviewGrid.querySelectorAll('.ov-card').forEach((card, i) => {
       card.classList.toggle('current', i === current);
     });
   }
 
-  // 6. Build Overview Grid
+  // 8. Overview Grid
   function buildOverview() {
     overviewGrid.innerHTML = slides
       .map((s, i) => `
-        <div class="ov-card ${i === 0 ? 'current' : ''}" data-idx="${i}">
+        <div class="ov-card ${s.classList.contains('slide--dark') ? 'is-dark-ov' : ''} ${i === 0 ? 'current' : ''}" data-idx="${i}">
           <div class="ov-num">SLIDE ${String(i + 1).padStart(2, '0')}</div>
           <div class="ov-title">${s.dataset.title || ''}</div>
         </div>
@@ -147,7 +193,31 @@
     });
   }
 
-  // 7. Lightbox Zoom for Historical Scans & Photos
+  // 9. Presenter Timer (Click to Start/Pause, Double-click to Reset)
+  let timerSec = 0;
+  let timerInterval = null;
+  function renderTimer() {
+    const mm = String(Math.floor(timerSec / 60)).padStart(2, '0');
+    const ss = String(timerSec % 60).padStart(2, '0');
+    timerBtn.textContent = `${timerInterval ? '⏸' : '⏱'} ${mm}:${ss}`;
+  }
+  timerBtn.addEventListener('click', () => {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    } else {
+      timerInterval = setInterval(() => { timerSec++; renderTimer(); }, 1000);
+    }
+    renderTimer();
+  });
+  timerBtn.addEventListener('dblclick', () => {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    timerSec = 0;
+    renderTimer();
+  });
+
+  // 10. Lightbox Zoom
   document.querySelectorAll('[data-zoom]').forEach((el) => {
     el.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -157,7 +227,7 @@
   });
   lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
 
-  // 8. Controls & Keyboard Shortcuts
+  // 11. Controls, Keyboard & Touch Swipe
   document.getElementById('btn-prev').addEventListener('click', () => goTo(current - 1));
   document.getElementById('btn-next').addEventListener('click', () => goTo(current + 1));
   document.getElementById('btn-notes').addEventListener('click', () => notesDrawer.classList.toggle('open'));
@@ -194,7 +264,6 @@
       if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
       else document.exitFullscreen?.();
     } else if (e.key.toLowerCase() === 'r') {
-      // Replay current slide animations
       const s = slides[current];
       s.classList.remove('active');
       void s.offsetWidth;
@@ -203,17 +272,22 @@
     }
   });
 
-  // Auto-show presenter HUD when cursor moves near bottom, auto-hide after 2s idle
+  let touchStartX = 0;
+  document.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 55) goTo(current + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
   let hudTimer = null;
   document.addEventListener('mousemove', (e) => {
     if (e.clientY > window.innerHeight - 95) {
       document.body.classList.add('show-hud');
       clearTimeout(hudTimer);
-      hudTimer = setTimeout(() => document.body.classList.remove('show-hud'), 2200);
+      hudTimer = setTimeout(() => document.body.classList.remove('show-hud'), 2400);
     }
   });
 
-  // Support browser Back/Forward and manual #slide-N hash jumps
   window.addEventListener('hashchange', () => {
     const m = window.location.hash.match(/^#slide-(\d+)$/);
     if (m) {
@@ -224,10 +298,11 @@
 
   // Init
   populateDrums();
+  initGoldDust();
+  initTriangleInteraction();
   buildOverview();
   fitStage();
 
-  // Check URL hash (#slide-N)
   const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
   if (hashMatch) {
     const idx = parseInt(hashMatch[1], 10) - 1;

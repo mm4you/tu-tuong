@@ -11,7 +11,10 @@
 </head>
 <body>
   <div id="viewport">
-    <main id="deck" aria-live="polite">
+    <main id="deck" class="is-dark" aria-live="polite">
+      <!-- Ambient Golden Hall Particles (Dark Ceremonial Slides) -->
+      <canvas id="gold-dust" width="1280" height="720"></canvas>
+
       <!-- Velvet Curtain Transition Overlay (Slide 1 -> Slide 2) -->
       <div id="curtain-overlay">
         <div class="curtain-half left"></div>
@@ -19,11 +22,12 @@
       </div>
 
       <!-- ===================================================================
-           SLIDE 1: BÌA (SOVEREIGN CRIMSON HERO)
+           SLIDE 1: BÌA (SOVEREIGN CRIMSON VELVET & SUNBURST HERO)
            =================================================================== -->
-      <section class="slide slide--dark active" data-title="Trang bìa — Phòng, chống tham nhũng, tiêu cực" data-note="Chào thầy cô và các bạn. Nhóm 1 xin trình bày chuyên đề: Vận dụng tư tưởng Hồ Chí Minh về Đảng Cộng sản Việt Nam vào đấu tranh, phòng chống tham nhũng, tiêu cực trong Đảng và Nhà nước hiện nay. Thời lượng dự kiến: 19 phút trình bày, 1 phút dự phòng.">
+      <section class="slide slide--dark active" data-title="Trang bìa — Phòng, chống tham nhũng, tiêu cực" data-note="Chào thầy cô và các bạn. Nhóm 1 xin trình bày chuyên đề: Vận dụng tư tưởng Hồ Chí Minh về Đảng Cộng sản Việt Nam vào đấu tranh, phòng chống tham nhũng, tiêu cực trong Đảng và Nhà nước hiện nay.">
         <div class="hero-frame"></div>
         <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div class="sunburst-halo" style="left:-15px;top:90px;"></div>
         <svg class="drum-watermark" style="width:680px;height:680px;left:-120px;top:20px;" viewBox="0 0 400 400" data-drum></svg>
         <svg class="drum-watermark" style="width:420px;height:420px;right:-140px;top:-140px;" viewBox="0 0 400 400" data-drum></svg>
 
@@ -67,7 +71,7 @@
         </header>
         <div class="slide-body">
           <h2 class="slide-title anim-up d1">Thành viên Nhóm 1</h2>
-          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__gold"></div></div>
+          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__diamond"></div><div class="title-rule__gold"></div></div>
           <div class="roster-grid">
             <table class="roster-table anim-up d3">
               <thead><tr><th style="width:70px;text-align:center;">STT</th><th>Họ và tên sinh viên</th><th style="text-align:right;">Mã số sinh viên</th></tr></thead>
@@ -96,7 +100,7 @@
       <!-- ===================================================================
            SLIDE 3: MỞ ĐẦU — 17 THÁNG 10 NĂM 1945
            =================================================================== -->
-      <section class="slide slide--light" data-title="Mở đầu — Lá thư gửi người vừa nắm quyền (17/10/1945)" data-note="Mở đầu (1 phút 30 giây): Ngày 17/10/1945, báo Cứu quốc đăng lá thư Bác Hồ gửi UBND các kỳ, tỉnh, huyện và làng, chỉ ra 6 lỗi cần sửa, trong đó có chuyện ông ủy viên đi xe công rồi vợ con cũng dùng xe công. Người dân thấy trước cả cơ quan quản lý, nhưng nếu họ lên tiếng thì ai lắng nghe và ai có trách nhiệm sửa?">
+      <section class="slide slide--light" data-title="Mở đầu — Lá thư gửi người vừa nắm quyền (17/10/1945)" data-note="Mở đầu: Ngày 17/10/1945, báo Cứu quốc đăng lá thư Bác Hồ gửi UBND các kỳ, tỉnh, huyện và làng, chỉ ra 6 lỗi cần sửa (Phần C: Tư túng, chia rẽ, kiêu ngạo...), trong đó có chuyện người nhà cán bộ dùng xe công. Người dân thấy trước cả cơ quan quản lý, nhưng nếu họ lên tiếng thì ai lắng nghe và ai có trách nhiệm sửa?">
         <svg class="drum-watermark" style="width:440px;height:440px;right:-140px;bottom:-140px;" viewBox="0 0 400 400" data-drum></svg>
         <header class="top-bar">
           <div class="top-bar__left"><img class="top-bar__star" src="assets/gold_star.png" alt="" /><span class="top-bar__kicker">Mở đầu &nbsp;/&nbsp; 17 tháng 10 năm 1945</span></div>
@@ -104,7 +108,7 @@
         </header>
         <div class="slide-body">
           <h2 class="slide-title anim-up d1">Lá thư gửi người vừa nắm quyền</h2>
-          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__gold"></div></div>
+          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__diamond"></div><div class="title-rule__gold"></div></div>
           <div class="split-2">
             <div class="quote-panel anim-left d3">
               <div class="quote-mark">“</div>
@@ -130,7 +134,7 @@
       <!-- ===================================================================
            SLIDE 4: I. TƯ TƯỞNG HỒ CHÍ MINH VỀ ĐẢNG
            =================================================================== -->
-      <section class="slide slide--light" data-title="I. Tư tưởng Hồ Chí Minh về Đảng" data-note="Phần I (1:30–4:00): Đảng lãnh đạo Nhà nước bằng đường lối và công tác cán bộ. Trong Đường cách mệnh (1927), Bác dùng hình ảnh người cầm lái. 'Đảng ta là đạo đức, là văn minh' — uy tín lãnh đạo gắn với khả năng phát hiện và sửa chữa những việc trái mục đích vì dân.">
+      <section class="slide slide--light" data-title="I. Tư tưởng Hồ Chí Minh về Đảng" data-note="Phần I: Đảng lãnh đạo Nhà nước bằng đường lối và công tác cán bộ. Trong Đường cách mệnh (1927), Bác dùng hình ảnh người cầm lái. 'Đảng ta là đạo đức, là văn minh' — uy tín lãnh đạo gắn với khả năng phát hiện và sửa chữa những việc trái mục đích vì dân.">
         <svg class="drum-watermark" style="width:460px;height:460px;right:-150px;bottom:-150px;" viewBox="0 0 400 400" data-drum></svg>
         <header class="top-bar">
           <div class="top-bar__left"><img class="top-bar__star" src="assets/gold_star.png" alt="" /><span class="top-bar__kicker">I. Tư tưởng Hồ Chí Minh về Đảng</span></div>
@@ -138,18 +142,27 @@
         </header>
         <div class="slide-body">
           <h2 class="slide-title anim-up d1">Người cán bộ đang giữ quyền của ai?</h2>
-          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__gold"></div></div>
+          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__diamond"></div><div class="title-rule__gold"></div></div>
           <div class="ribbon-stack">
             <div class="ribbon-row anim-left d3">
-              <div class="ribbon-label"><span class="ribbon-roman">I</span><span class="ribbon-heading">Vai trò lãnh đạo</span></div>
+              <div class="ribbon-label">
+                <div class="ribbon-icon-box"><svg class="gold-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div>
+                <div class="ribbon-meta"><span class="ribbon-sub">Trụ cột I</span><span class="ribbon-heading">Vai trò lãnh đạo</span></div>
+              </div>
               <div class="ribbon-text">Đảng xác định đường lối, tổ chức lực lượng và kiểm tra cách cán bộ đưa đường lối vào đời sống.</div>
             </div>
             <div class="ribbon-row anim-left d4">
-              <div class="ribbon-label"><span class="ribbon-roman">II</span><span class="ribbon-heading">Bản chất của Đảng</span></div>
+              <div class="ribbon-label">
+                <div class="ribbon-icon-box"><svg class="gold-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+                <div class="ribbon-meta"><span class="ribbon-sub">Trụ cột II</span><span class="ribbon-heading">Bản chất của Đảng</span></div>
+              </div>
               <div class="ribbon-text">Đảng mang bản chất giai cấp công nhân. Sự ra đời của Đảng ở Việt Nam còn gắn với phong trào yêu nước.</div>
             </div>
             <div class="ribbon-row anim-left d5">
-              <div class="ribbon-label"><span class="ribbon-roman">III</span><span class="ribbon-heading">Mục đích cầm quyền</span></div>
+              <div class="ribbon-label">
+                <div class="ribbon-icon-box"><svg class="gold-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+                <div class="ribbon-meta"><span class="ribbon-sub">Trụ cột III</span><span class="ribbon-heading">Mục đích cầm quyền</span></div>
+              </div>
               <div class="ribbon-text">Độc lập dân tộc, chủ nghĩa xã hội và đời sống của nhân dân định hướng cách dùng quyền lực.</div>
             </div>
           </div>
@@ -168,7 +181,7 @@
         </header>
         <div class="slide-body">
           <h2 class="slide-title anim-up d1">Đảng trong sạch bắt đầu từ việc dùng quyền</h2>
-          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__gold"></div></div>
+          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__diamond"></div><div class="title-rule__gold"></div></div>
           <div class="book-grid">
             <div class="book-pedestal anim-zoom d3">
               <div class="book-frame" data-zoom="assets/image8.png"><img src="assets/image8.png" alt="Giáo trình Tư tưởng Hồ Chí Minh 2021" /></div>
@@ -200,7 +213,7 @@
         </header>
         <div class="slide-body">
           <h2 class="slide-title anim-up d1">Sau buổi phê bình, ai theo việc sửa sai?</h2>
-          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__gold"></div></div>
+          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__diamond"></div><div class="title-rule__gold"></div></div>
           <div class="medallion-wrap">
             <div class="medallion-line anim-draw d3"></div>
             <div class="medallion-grid">
@@ -232,50 +245,56 @@
       </section>
 
       <!-- ===================================================================
-           SLIDE 7: II. NHẬN DIỆN SAI PHẠM (DARK CRIMSON STATEMENT)
+           SLIDE 7: II. NHẬN DIỆN SAI PHẠM (INTERACTIVE TAM GIÁC)
            =================================================================== -->
-      <section class="slide slide--dark" data-title="II. Nhận diện sai phạm — Tham ô, Lãng phí, Quan liêu" data-note="Phân biệt tham ô/tham nhũng (Điều 3 Luật PCTN), lãng phí và quan liêu. Khi báo cáo đủ thủ tục thay thế cho kiểm tra tại chỗ, cả lãng phí lẫn tham ô đều có điều kiện kéo dài.">
+      <section class="slide slide--dark" data-title="II. Nhận diện sai phạm — Tam giác Quan liêu, Lãng phí, Tham ô" data-note="Phân biệt tham ô/tham nhũng (Điều 3 Luật 36/2018/QH14), lãng phí và quan liêu. Rê chuột hoặc nhấn vào từng đỉnh tam giác để minh họa mối quan hệ nuôi dưỡng lẫn nhau.">
         <svg class="drum-watermark" style="width:520px;height:520px;right:-160px;top:-120px;" viewBox="0 0 400 400" data-drum></svg>
-        <svg class="drum-watermark" style="width:420px;height:420px;left:-140px;bottom:-140px;" viewBox="0 0 400 400" data-drum></svg>
         <header class="top-bar">
           <div class="top-bar__left"><img class="top-bar__star" src="assets/gold_star.png" alt="" /><span class="top-bar__kicker">II. Nhận diện sai phạm</span></div>
           <img class="top-bar__logo" src="assets/nhom1_logo.png" alt="Nhóm 1" />
         </header>
         <div class="slide-body">
           <h2 class="slide-title anim-up d1">Ba biểu hiện có thể nuôi dưỡng nhau</h2>
-          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__gold"></div></div>
+          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__diamond"></div><div class="title-rule__gold"></div></div>
           <div class="tri-layout">
             <div class="tri-visual anim-zoom d3">
-              <svg viewBox="0 0 280 250" width="275" height="245" aria-label="Sơ đồ Tam giác Quan liêu - Lãng phí - Tham ô">
+              <svg viewBox="0 0 290 256" width="295" height="260" aria-label="Sơ đồ Tam giác Quan liêu - Lãng phí - Tham ô">
                 <defs>
                   <linearGradient id="tg" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#fce79c"/>
+                    <stop offset="0%" stop-color="#fff3c4"/>
                     <stop offset="100%" stop-color="#c4922e"/>
                   </linearGradient>
                 </defs>
-                <polygon points="140,34 42,202 238,202" fill="rgba(166,20,26,0.28)" stroke="url(#tg)" stroke-width="2.5"/>
-                <line x1="140" y1="62" x2="72" y2="180" stroke="rgba(252,231,156,0.45)" stroke-dasharray="4 4" stroke-width="1.3"/>
-                <line x1="140" y1="62" x2="208" y2="180" stroke="rgba(252,231,156,0.45)" stroke-dasharray="4 4" stroke-width="1.3"/>
-                <text x="140" y="148" text-anchor="middle" fill="#fce79c" font-family="Playfair Display, serif" font-size="13" font-weight="700">NUÔI DƯỠNG</text>
-                <text x="140" y="166" text-anchor="middle" fill="#fce79c" font-family="Playfair Display, serif" font-size="13" font-weight="700">LẪN NHAU</text>
-                <rect x="82" y="12" width="116" height="32" fill="#850c12" stroke="#fce79c" stroke-width="1.4"/>
-                <text x="140" y="33" text-anchor="middle" fill="#fce79c" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700">QUAN LIÊU</text>
-                <rect x="6" y="196" width="106" height="32" fill="#540509" stroke="#d4a43a" stroke-width="1.4"/>
-                <text x="59" y="217" text-anchor="middle" fill="#ffffff" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700">THAM Ô</text>
-                <rect x="168" y="196" width="106" height="32" fill="#540509" stroke="#d4a43a" stroke-width="1.4"/>
-                <text x="221" y="217" text-anchor="middle" fill="#ffffff" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700">LÃNG PHÍ</text>
+                <polygon points="145,36 44,208 246,208" fill="rgba(179,21,28,0.34)" stroke="url(#tg)" stroke-width="2.6"/>
+                <line x1="145" y1="66" x2="74" y2="186" stroke="rgba(252,231,156,0.5)" stroke-dasharray="5 4" stroke-width="1.4"/>
+                <line x1="145" y1="66" x2="216" y2="186" stroke="rgba(252,231,156,0.5)" stroke-dasharray="5 4" stroke-width="1.4"/>
+                <text x="145" y="150" text-anchor="middle" fill="#fae08c" font-family="Playfair Display, serif" font-size="13.5" font-weight="700">NUÔI DƯỠNG</text>
+                <text x="145" y="169" text-anchor="middle" fill="#fae08c" font-family="Playfair Display, serif" font-size="13.5" font-weight="700">LẪN NHAU</text>
+                <g class="tri-node" data-tri="quanlieu">
+                  <rect x="85" y="12" width="120" height="34" fill="#880d13" stroke="#fae08c" stroke-width="1.6"/>
+                  <text x="145" y="34" text-anchor="middle" fill="#fae08c" font-family="Be Vietnam Pro, sans-serif" font-size="12.5" font-weight="700">QUAN LIÊU</text>
+                </g>
+                <g class="tri-node" data-tri="thamo">
+                  <rect x="8" y="200" width="110" height="34" fill="#520509" stroke="#d4a337" stroke-width="1.6"/>
+                  <text x="63" y="222" text-anchor="middle" fill="#ffffff" font-family="Be Vietnam Pro, sans-serif" font-size="12.5" font-weight="700">THAM Ô</text>
+                </g>
+                <g class="tri-node" data-tri="langphi">
+                  <rect x="172" y="200" width="110" height="34" fill="#520509" stroke="#d4a337" stroke-width="1.6"/>
+                  <text x="227" y="222" text-anchor="middle" fill="#ffffff" font-family="Be Vietnam Pro, sans-serif" font-size="12.5" font-weight="700">LÃNG PHÍ</text>
+                </g>
               </svg>
+              <div class="tri-hint">Di chuột vào từng đỉnh để nhấn mạnh</div>
             </div>
             <div class="tri-cards">
-              <div class="tri-row anim-right d3">
+              <div class="tri-row anim-right d3" data-tri="thamo">
                 <div class="tri-row__title">01 • Tham ô</div>
                 <div class="tri-row__body">Lấy của công dùng vào việc tư. Luật 36/2018/QH14 (Điều 3) xác định tham nhũng rộng hơn, gắn với việc lợi dụng chức vụ, quyền hạn vì vụ lợi.</div>
               </div>
-              <div class="tri-row anim-right d4">
+              <div class="tri-row anim-right d4" data-tri="langphi">
                 <div class="tri-row__title">02 • Lãng phí</div>
                 <div class="tri-row__body">Tiền của, sức lao động hoặc thời gian bị hao tổn. Một dự án chậm còn làm người dân chờ lâu hơn để được phục vụ.</div>
               </div>
-              <div class="tri-row anim-right d5">
+              <div class="tri-row anim-right d5" data-tri="quanlieu">
                 <div class="tri-row__title">03 • Quan liêu</div>
                 <div class="tri-row__body">Xa thực tế, dựa vào báo cáo và bỏ qua phản ánh. Cách làm ấy có thể khiến tham ô, lãng phí kéo dài.</div>
               </div>
@@ -288,7 +307,7 @@
       <!-- ===================================================================
            SLIDE 8: III. QUÁ TRÌNH VẬN DỤNG (DARK CEREMONIAL TIMELINE)
            =================================================================== -->
-      <section class="slide slide--dark" data-title="III. Quá trình vận dụng (2018–2026)" data-note="Phần III (7:30–12:00): Tiến trình thể chế hóa từ Luật PCTN 2018 (bản hợp nhất 2026), Kết luận 21-KL/TW (2021), Quy định 189-QĐ/TW (2024) & Nghị quyết 193/NQ-CP (2025) đến Nghị quyết 04-NQ/TW khóa XIV (2026).">
+      <section class="slide slide--dark" data-title="III. Quá trình vận dụng (2018–2026)" data-note="Phần III: Tiến trình thể chế hóa từ Luật PCTN 2018 (VBHN 164/2026/VBHN-LQ-VPQH), Kết luận 21-KL/TW (2021), Quy định 189-QĐ/TW (2024) & Nghị quyết 193/NQ-CP (2025) đến Nghị quyết 04-NQ/TW khóa XIV (2026).">
         <svg class="drum-watermark" style="width:520px;height:520px;right:-160px;top:-120px;" viewBox="0 0 400 400" data-drum></svg>
         <header class="top-bar">
           <div class="top-bar__left"><img class="top-bar__star" src="assets/gold_star.png" alt="" /><span class="top-bar__kicker">III. Quá trình vận dụng</span></div>
@@ -296,7 +315,7 @@
         </header>
         <div class="slide-body">
           <h2 class="slide-title anim-up d1">Từ yêu cầu liêm chính đến cơ chế kiểm soát</h2>
-          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__gold"></div></div>
+          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__diamond"></div><div class="title-rule__gold"></div></div>
           <div class="timeline-wrap">
             <div class="timeline-axis anim-draw d3"></div>
             <div class="timeline-grid">
@@ -337,7 +356,7 @@
         </header>
         <div class="slide-body">
           <h2 class="slide-title anim-up d1">Khi người thân có lợi ích trong hồ sơ được giao</h2>
-          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__gold"></div></div>
+          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__diamond"></div><div class="title-rule__gold"></div></div>
           <div class="chevron-grid">
             <div class="chev-col anim-left d3">
               <div class="chev-head"><div class="chev-step">Bước 01</div><div class="chev-title">Dấu hiệu cần nhận ra</div></div>
@@ -354,7 +373,7 @@
           </div>
           <div class="thesis-strip thesis-strip--light anim-up d6">
             <img src="assets/gold_star.png" alt="" />
-            <span>Căn cứ pháp lý: Điều 23, Luật Phòng, chống tham nhũng (VBHN 2026) — Kiểm soát xung đột lợi ích trước khi quyết định.</span>
+            <span>Căn cứ pháp lý: Điều 23, Luật Phòng, chống tham nhũng (VBHN 164/2026/VBHN-LQ-VPQH) — Kiểm soát xung đột lợi ích.</span>
           </div>
         </div>
         <footer class="slide-footer"><span class="footer-cite"><span>Tình huống minh họa của nhóm. VBHN 164/2026/VBHN-LQ-VPQH (29/9/2026), Điều 15 &amp; Điều 23. [4]</span><a class="src-link" href="https://vbpl.vn/" target="_blank" rel="noopener">vbpl.vn ↗</a></span><span class="footer-num">09</span></footer>
@@ -371,13 +390,13 @@
         </header>
         <div class="slide-body">
           <h2 class="slide-title anim-up d1">Khi có dấu hiệu sai phạm, ai vào cuộc?</h2>
-          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__gold"></div></div>
+          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__diamond"></div><div class="title-rule__gold"></div></div>
           <div class="asym-grid">
             <aside class="asym-sidebar anim-left d3">
               <img src="assets/gold_star.png" alt="" />
               <h3>Ba tuyến giám sát &amp; xử lý đồng bộ</h3>
               <div class="asym-sidebar__bar"></div>
-              <p>Kỷ luật Đảng đi trước mở đường, xử lý pháp luật nghiêm minh, kết hợp giám sát thực chất từ phía nhân dân.</p>
+              <p>Kỷ luật Đảng, xử lý pháp luật Nhà nước và quyền giám sát của Nhân dân.</p>
             </aside>
             <div class="channel-list">
               <div class="channel-item anim-right d3">
@@ -401,7 +420,7 @@
       <!-- ===================================================================
            SLIDE 11: IV. TRƯỜNG HỢP THỰC TẾ — 28.03.2025
            =================================================================== -->
-      <section class="slide slide--light" data-title="IV. Trường hợp thực tế — Kết luận 528/KL-TTCP" data-note="Phần IV (12:00–15:00): Ngày 28/3/2025, Thanh tra Chính phủ ban hành Kết luận 528/KL-TTCP về cơ sở 2 Bệnh viện Bạch Mai và Việt Đức, chuyển hồ sơ 2 nội dung có dấu hiệu vi phạm đấu thầu tới Bộ Công an.">
+      <section class="slide slide--light" data-title="IV. Trường hợp thực tế — Kết luận 528/KL-TTCP" data-note="Phần IV: Ngày 28/3/2025, Thanh tra Chính phủ ban hành Kết luận 528/KL-TTCP về cơ sở 2 Bệnh viện Bạch Mai và Việt Đức, chuyển hồ sơ 2 nội dung có dấu hiệu vi phạm đấu thầu tới Bộ Công an.">
         <svg class="drum-watermark" style="width:460px;height:460px;right:-150px;bottom:-150px;" viewBox="0 0 400 400" data-drum></svg>
         <header class="top-bar">
           <div class="top-bar__left"><img class="top-bar__star" src="assets/gold_star.png" alt="" /><span class="top-bar__kicker">IV. Trường hợp thực tế &nbsp;/&nbsp; 28.03.2025</span></div>
@@ -409,7 +428,7 @@
         </header>
         <div class="slide-body">
           <h2 class="slide-title anim-up d1">Hai dự án bệnh viện qua kết luận thanh tra</h2>
-          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__gold"></div></div>
+          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__diamond"></div><div class="title-rule__gold"></div></div>
           <div class="dossier-grid">
             <div class="photo-card anim-zoom d3">
               <div class="photo-card__img" data-zoom="assets/image9.png"><img src="assets/image9.png" alt="Kiểm tra tại cơ sở 2 Bệnh viện Việt Đức" /></div>
@@ -441,7 +460,7 @@
         </header>
         <div class="slide-body">
           <h2 class="slide-title anim-up d1">Hai quyết định, hai loại trách nhiệm</h2>
-          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__gold"></div></div>
+          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__diamond"></div><div class="title-rule__gold"></div></div>
           <div class="diptych-grid">
             <article class="decision-card anim-left d3">
               <div class="decision-card__hdr">
@@ -469,7 +488,7 @@
       <!-- ===================================================================
            SLIDE 13: IV. KẾT QUẢ 6 THÁNG ĐẦU NĂM 2026 (DARK EXECUTIVE KPI)
            =================================================================== -->
-      <section class="slide slide--dark" data-title="IV. Kết quả 6 tháng đầu năm 2026" data-note="Phần IV tiếp (15:00–16:30): Báo cáo tại Phiên họp thứ 30 Ban Chỉ đạo Trung ương ngày 18/6/2026. Lưu ý hai số liệu có phạm vi thống kê khác nhau: kiến nghị thu hồi qua thanh tra/kiểm toán và tài sản đã thu hồi trong thi hành án dân sự.">
+      <section class="slide slide--dark" data-title="IV. Kết quả 6 tháng đầu năm 2026" data-note="Báo cáo tại Phiên họp thứ 30 Ban Chỉ đạo Trung ương ngày 18/6/2026. Lưu ý hai số liệu có phạm vi thống kê khác nhau: kiến nghị thu hồi qua thanh tra/kiểm toán và tài sản đã thu hồi trong thi hành án dân sự.">
         <svg class="drum-watermark" style="width:520px;height:520px;right:-160px;top:-120px;" viewBox="0 0 400 400" data-drum></svg>
         <header class="top-bar">
           <div class="top-bar__left"><img class="top-bar__star" src="assets/gold_star.png" alt="" /><span class="top-bar__kicker">IV. Kết quả &nbsp;/&nbsp; Sáu tháng đầu năm 2026</span></div>
@@ -477,7 +496,7 @@
         </header>
         <div class="slide-body">
           <h2 class="slide-title anim-up d1">Kiến nghị thu hồi và tài sản đã thu hồi</h2>
-          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__gold"></div></div>
+          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__diamond"></div><div class="title-rule__gold"></div></div>
           <div class="kpi-layout">
             <div class="kpi-stack">
               <div class="kpi-box anim-left d3">
@@ -504,7 +523,7 @@
       <!-- ===================================================================
            SLIDE 14: V. Ý NGHĨA VÀ VẤN ĐỀ ĐẶT RA
            =================================================================== -->
-      <section class="slide slide--light" data-title="V. Ý nghĩa và vấn đề đặt ra" data-note="Phần V (16:30–19:00): Ý nghĩa nhìn từ 3 phía: Đảng (phục hồi kỷ luật & sức lãnh đạo), Nhà nước (bảo vệ nguồn lực công, sửa kẽ hở quy trình), và Nhân dân (củng cố niềm tin qua kết quả thực chất).">
+      <section class="slide slide--light" data-title="V. Ý nghĩa và vấn đề đặt ra" data-note="Phần V: Ý nghĩa nhìn từ 3 phía: Đảng (phục hồi kỷ luật & sức lãnh đạo), Nhà nước (bảo vệ nguồn lực công, sửa kẽ hở quy trình), và Nhân dân (củng cố niềm tin qua kết quả thực chất).">
         <svg class="drum-watermark" style="width:460px;height:460px;right:-150px;bottom:-150px;" viewBox="0 0 400 400" data-drum></svg>
         <header class="top-bar">
           <div class="top-bar__left"><img class="top-bar__star" src="assets/gold_star.png" alt="" /><span class="top-bar__kicker">V. Ý nghĩa và vấn đề đặt ra</span></div>
@@ -512,20 +531,29 @@
         </header>
         <div class="slide-body">
           <h2 class="slide-title anim-up d1">Sau xử lý, người dân thấy điều gì thay đổi?</h2>
-          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__gold"></div></div>
+          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__diamond"></div><div class="title-rule__gold"></div></div>
           <div class="impact-grid">
             <div class="impact-card anim-up d3">
-              <div class="impact-num">01</div>
+              <div class="impact-top">
+                <div class="impact-num">01</div>
+                <div class="impact-icon-circle"><svg class="gold-icon gold-icon--crimson" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+              </div>
               <h3 class="impact-head">Đối với Đảng</h3>
               <p class="impact-body">Kỷ luật có sức thuyết phục khi người đứng đầu nhận trách nhiệm và tổ chức kiểm tra việc sửa sai.</p>
             </div>
             <div class="impact-card anim-up d4">
-              <div class="impact-num">02</div>
+              <div class="impact-top">
+                <div class="impact-num">02</div>
+                <div class="impact-icon-circle"><svg class="gold-icon gold-icon--crimson" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></div>
+              </div>
               <h3 class="impact-head">Đối với Nhà nước</h3>
               <p class="impact-body">Thu hồi tài sản bảo vệ nguồn lực công. Sửa kẽ hở trong quy trình giúp ngăn những sai phạm tương tự.</p>
             </div>
             <div class="impact-card anim-up d5">
-              <div class="impact-num">03</div>
+              <div class="impact-top">
+                <div class="impact-num">03</div>
+                <div class="impact-icon-circle"><svg class="gold-icon gold-icon--crimson" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+              </div>
               <h3 class="impact-head">Đối với nhân dân</h3>
               <p class="impact-body">Một phản ánh được trả lời và khắc phục tạo căn cứ để củng cố niềm tin. Cần theo dõi cả kết quả người dân thực sự nhận được.</p>
             </div>
@@ -545,18 +573,27 @@
         </header>
         <div class="slide-body">
           <h2 class="slide-title anim-up d1">Lời hồi âm bắt đầu từ việc mình phụ trách</h2>
-          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__gold"></div></div>
+          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__diamond"></div><div class="title-rule__gold"></div></div>
           <div class="ribbon-stack">
             <div class="ribbon-row anim-left d3">
-              <div class="ribbon-label"><span class="ribbon-roman">01</span><span class="ribbon-heading">Người đứng đầu</span></div>
+              <div class="ribbon-label">
+                <div class="ribbon-icon-box"><svg class="gold-icon" viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.2L18.5 21 12 16.8 5.5 21l2-7.8L2 9h7z"/></svg></div>
+                <div class="ribbon-meta"><span class="ribbon-sub">Vai trò 01</span><span class="ribbon-heading">Người đứng đầu</span></div>
+              </div>
               <div class="ribbon-text">Giải thích căn cứ quyết định, giao người kiểm tra và thông báo kết quả khắc phục trong phạm vi được phép.</div>
             </div>
             <div class="ribbon-row anim-left d4">
-              <div class="ribbon-label"><span class="ribbon-roman">02</span><span class="ribbon-heading">Cán bộ, đảng viên</span></div>
+              <div class="ribbon-label">
+                <div class="ribbon-icon-box"><svg class="gold-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                <div class="ribbon-meta"><span class="ribbon-sub">Vai trò 02</span><span class="ribbon-heading">Cán bộ, đảng viên</span></div>
+              </div>
               <div class="ribbon-text">Báo cáo lợi ích liên quan. Khi góp ý đồng chí, nêu rõ việc cần sửa rồi theo dõi kết quả.</div>
             </div>
             <div class="ribbon-row ribbon-row--highlight anim-left d5">
-              <div class="ribbon-label ribbon-label--gold"><span class="ribbon-roman" style="color:#520509;border-color:rgba(82,5,9,0.3);">03</span><span class="ribbon-heading">Sinh viên</span></div>
+              <div class="ribbon-label ribbon-label--gold">
+                <div class="ribbon-icon-box"><svg class="gold-icon gold-icon--dark" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+                <div class="ribbon-meta"><span class="ribbon-sub">Vai trò 03</span><span class="ribbon-heading">Sinh viên</span></div>
+              </div>
               <div class="ribbon-text"><strong>Thống nhất kinh phí, lưu chứng từ, hoàn tiền dư. Khi phát hiện trích sai, cùng mở nguồn và sửa công khai trong nhóm.</strong></div>
             </div>
           </div>
@@ -570,6 +607,7 @@
       <section class="slide slide--dark" data-title="Lời hồi âm của Nhóm 1 — Trân trọng cảm ơn" data-note="Lá thư năm 1945 kết bằng mong muốn người nhận tiến bộ. Với nhóm mình, lời hồi âm thuyết phục nhất là khi người từng lên tiếng có thể thấy việc mình phản ánh đã được sửa. Trân trọng cảm ơn thầy cô và các bạn!">
         <div class="hero-frame"></div>
         <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div class="sunburst-halo" style="right:-60px;top:80px;"></div>
         <svg class="drum-watermark" style="width:620px;height:620px;left:-140px;bottom:-140px;" viewBox="0 0 400 400" data-drum></svg>
         <div class="hero-top-meta">
           <div class="top-bar__left anim-left d1"><img class="top-bar__star" src="assets/gold_star.png" alt="" /><span class="top-bar__kicker">Lời hồi âm của Nhóm 1</span></div>
@@ -580,9 +618,8 @@
             <h2 class="closing-question text-gold-grad anim-up d2">Người dân biết bằng cách nào<br />rằng việc mình phản ánh<br />đã được sửa?</h2>
             <div class="hero-divider anim-draw d3"><span></span><img src="assets/gold_star.png" alt="" /><span></span></div>
             <p class="closing-thanks anim-up d4">Nhóm 1 trân trọng cảm ơn thầy cô và các bạn.</p>
-            <div class="hero-presenter anim-up d5" style="margin-top:26px;">
+            <div class="hero-presenter anim-up d5" style="margin-top:28px;">
               <div class="gold-plaque">NHÓM 1</div>
-              <div class="hero-meta-note">Tư tưởng Hồ Chí Minh &nbsp;•&nbsp; GED104V1</div>
             </div>
           </div>
           <div class="closing-lotus anim-zoom d3"><img src="assets/lotus_dark.png" alt="Hoa sen vàng" /></div>
@@ -599,7 +636,7 @@
         </header>
         <div class="slide-body">
           <h2 class="slide-title anim-up d1">Giáo trình, tác phẩm và căn cứ pháp lý</h2>
-          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__gold"></div></div>
+          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__diamond"></div><div class="title-rule__gold"></div></div>
           <div class="ref-list">
             <div class="ref-item anim-up d2"><div class="ref-code">[1]</div><div><div class="ref-main">Bộ GD&amp;ĐT (2021). Giáo trình Tư tưởng Hồ Chí Minh.<a class="ref-link" href="https://nxbctqg.org.vn/" target="_blank" rel="noopener">nxbctqg.org.vn ↗</a></div><div class="ref-sub">Chương 4, tr. 123–168. NXB Chính trị quốc gia Sự thật. Đối chiếu Hồ Chí Minh (1927), Đường cách mệnh.</div></div></div>
             <div class="ref-item anim-up d3"><div class="ref-code">[2]</div><div><div class="ref-main">Hồ Chí Minh (1945). Thư gửi Ủy ban nhân dân các kỳ, tỉnh, huyện và làng.<a class="ref-link" href="https://tulieuvankien.dangcongsan.vn/" target="_blank" rel="noopener">tulieuvankien.dangcongsan.vn ↗</a><a class="ref-link" href="https://hochiminh.vn/" target="_blank" rel="noopener">hochiminh.vn ↗</a></div><div class="ref-sub">Hồ Chí Minh Toàn tập, tập 4, Phần C, tr. 64–66. Báo Cứu quốc, số 69, ngày 17/10/1945.</div></div></div>
@@ -618,7 +655,7 @@
         </header>
         <div class="slide-body">
           <h2 class="slide-title anim-up d1">Văn kiện và tài liệu thực tiễn</h2>
-          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__gold"></div></div>
+          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__diamond"></div><div class="title-rule__gold"></div></div>
           <div class="ref-list">
             <div class="ref-item anim-up d2"><div class="ref-code">[6]</div><div><div class="ref-main">Bộ Chính trị. Quy định 189-QĐ/TW.<a class="ref-link" href="https://dangcongsan.vn/" target="_blank" rel="noopener">dangcongsan.vn ↗</a></div><div class="ref-sub">Ngày 08/10/2024, về kiểm soát quyền lực trong quản lý tài chính, tài sản công.</div></div></div>
             <div class="ref-item anim-up d3"><div class="ref-code">[7]</div><div><div class="ref-main">Ban Chấp hành Trung ương khóa XIV. Nghị quyết 04-NQ/TW.<a class="ref-link" href="https://dangcongsan.vn/" target="_blank" rel="noopener">dangcongsan.vn ↗</a></div><div class="ref-sub">Ngày 01/4/2026, về phòng, chống tham nhũng, lãng phí, tiêu cực trong giai đoạn mới.</div></div></div>
@@ -637,7 +674,7 @@
         </header>
         <div class="slide-body">
           <h2 class="slide-title anim-up d1">Tư liệu xét xử và hình ảnh</h2>
-          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__gold"></div></div>
+          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__diamond"></div><div class="title-rule__gold"></div></div>
           <div class="ref-list">
             <div class="ref-item anim-up d2"><div class="ref-code">[11]</div><div><div class="ref-main">Thông báo Hội nghị lần thứ 12 Ban Chấp hành Trung ương Đảng khóa XIII.<a class="ref-link" href="https://dangcongsan.vn/" target="_blank" rel="noopener">dangcongsan.vn ↗</a></div><div class="ref-sub">Công bố ngày 19/7/2025, phần công tác cán bộ.</div></div></div>
             <div class="ref-item anim-up d3"><div class="ref-code">[12]</div><div><div class="ref-main">Báo Nhân Dân. Cựu Bộ trưởng Y tế Nguyễn Thị Kim Tiến được giảm 3 năm tù.<a class="ref-link" href="https://nhandan.vn/" target="_blank" rel="noopener">nhandan.vn ↗</a></div><div class="ref-sub">Ngày 07/10/2026, tường thuật phán quyết phúc thẩm.</div></div></div>
@@ -651,24 +688,22 @@
     </main>
   </div>
 
-  <!-- Progress Bar & Auto-Hiding Presenter HUD -->
   <div id="progress-bar"></div>
   <nav id="hud" aria-label="Điều khiển trình chiếu">
     <button class="hud-btn" id="btn-prev" title="Slide trước (←)">◀</button>
     <span id="hud-counter">01 / 19</span>
     <button class="hud-btn" id="btn-next" title="Slide tiếp (→ / Space)">▶</button>
+    <button class="hud-btn" id="btn-timer" title="Bấm để bắt đầu / tạm dừng đồng hồ thuyết trình">⏱ 00:00</button>
     <button class="hud-btn" id="btn-notes" title="Ghi chú thuyết trình (N)">Ghi chú (N)</button>
     <button class="hud-btn" id="btn-grid" title="Tổng quan 19 slide (G)">Danh sách (G)</button>
     <button class="hud-btn" id="btn-fs" title="Toàn màn hình (F)">Toàn màn hình (F)</button>
   </nav>
 
-  <!-- Speaker Notes Drawer -->
   <aside id="notes-drawer">
     <h5>Ghi chú thuyết trình • Nhóm 1</h5>
     <p id="notes-text"></p>
   </aside>
 
-  <!-- 19-Slide Quick Overview -->
   <div id="overview">
     <div class="overview-hdr">
       <h3 style="font-family:var(--font-serif);font-size:24px;">Tổng quan 19 Slide — Nhóm 1 (GED104V1)</h3>
@@ -677,7 +712,6 @@
     <div class="overview-grid" id="overview-grid"></div>
   </div>
 
-  <!-- Archival Document Lightbox -->
   <div id="lightbox"><img id="lightbox-img" src="" alt="Tư liệu phóng to" /></div>
 
   <script src="app.js"></script>
