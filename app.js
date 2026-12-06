@@ -44,7 +44,7 @@
     flightTimer = setTimeout(() => {
       lacFlight.classList.remove('fly-next', 'fly-prev');
       deck.classList.remove('drum-surge');
-    }, 1650);
+    }, 2250);
   }
 
   let current = 0;
@@ -168,6 +168,7 @@
   }
 
   // 7. Slide Navigation
+  let switchTimer = null;
   function goTo(index, fromOverview = false) {
     const nextIdx = Math.max(0, Math.min(total - 1, index));
     if (nextIdx === current && slides[current].classList.contains('active')) return;
@@ -176,20 +177,28 @@
     const nextSlide = slides[nextIdx];
     const goingForward = nextIdx > current;
 
+    clearTimeout(switchTimer);
+
+    const applySwap = () => {
+      prevSlide.classList.remove('active');
+      prevSlide.classList.add(goingForward ? 'exit-left' : 'exit-right');
+      setTimeout(() => prevSlide.classList.remove('exit-left', 'exit-right'), 950);
+      nextSlide.classList.add('active');
+      current = nextIdx;
+      updateUI();
+      animateCounters(nextSlide);
+    };
+
     if (!fromOverview && current === 0 && nextIdx === 1) {
       playCurtainReveal();
-    } else {
+      applySwap();
+    } else if (!fromOverview) {
       playLacFlyBy(goingForward);
+      // Swap slide cleanly while the darkened crimson veil & glowing Chim Lạc pass center stage
+      switchTimer = setTimeout(applySwap, 420);
+    } else {
+      applySwap();
     }
-
-    prevSlide.classList.remove('active');
-    prevSlide.classList.add(goingForward ? 'exit-left' : 'exit-right');
-    setTimeout(() => prevSlide.classList.remove('exit-left', 'exit-right'), 880);
-
-    nextSlide.classList.add('active');
-    current = nextIdx;
-    updateUI();
-    animateCounters(nextSlide);
   }
 
   function updateUI() {
