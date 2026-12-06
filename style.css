@@ -323,53 +323,53 @@ html, body {
     drop-shadow(0 0 10px rgba(255, 220, 120, 0.72));
 }
 
-/* Realistic 3D Wingbeat Animation on Every Bird (Independent Natural Wingbeat Cadence) */
+/* Realistic 3D Wingbeat Animation on Every Bird (Silky Crane/Chim Lạc Wingbeat Cadence) */
 #lac-flight.fly-next .bird-1 .bird-wing-top,
-#lac-flight.fly-prev .bird-1 .bird-wing-top { animation: flapTop 0.42s ease-in-out infinite; }
+#lac-flight.fly-prev .bird-1 .bird-wing-top { animation: flapTop 0.48s cubic-bezier(0.42, 0.05, 0.58, 0.95) infinite; }
 #lac-flight.fly-next .bird-1 .bird-wing-bot,
-#lac-flight.fly-prev .bird-1 .bird-wing-bot { animation: flapBot 0.42s ease-in-out infinite; }
+#lac-flight.fly-prev .bird-1 .bird-wing-bot { animation: flapBot 0.48s cubic-bezier(0.42, 0.05, 0.58, 0.95) infinite; }
 #lac-flight.fly-next .bird-1 .bird-rig,
-#lac-flight.fly-prev .bird-1 .bird-rig      { animation: bodyBob 0.42s ease-in-out infinite; }
+#lac-flight.fly-prev .bird-1 .bird-rig      { animation: bodyBob 0.48s cubic-bezier(0.42, 0.05, 0.58, 0.95) infinite; }
 
 #lac-flight.fly-next .bird-2 .bird-wing-top,
-#lac-flight.fly-prev .bird-2 .bird-wing-top { animation: flapTop 0.34s ease-in-out 0.11s infinite; }
+#lac-flight.fly-prev .bird-2 .bird-wing-top { animation: flapTop 0.40s cubic-bezier(0.42, 0.05, 0.58, 0.95) 0.14s infinite; }
 #lac-flight.fly-next .bird-2 .bird-wing-bot,
-#lac-flight.fly-prev .bird-2 .bird-wing-bot { animation: flapBot 0.34s ease-in-out 0.11s infinite; }
+#lac-flight.fly-prev .bird-2 .bird-wing-bot { animation: flapBot 0.40s cubic-bezier(0.42, 0.05, 0.58, 0.95) 0.14s infinite; }
 #lac-flight.fly-next .bird-2 .bird-rig,
-#lac-flight.fly-prev .bird-2 .bird-rig      { animation: bodyBob 0.34s ease-in-out 0.11s infinite; }
+#lac-flight.fly-prev .bird-2 .bird-rig      { animation: bodyBob 0.40s cubic-bezier(0.42, 0.05, 0.58, 0.95) 0.14s infinite; }
 
 #lac-flight.fly-next .bird-3 .bird-wing-top,
-#lac-flight.fly-prev .bird-3 .bird-wing-top { animation: flapTop 0.38s ease-in-out 0.22s infinite; }
+#lac-flight.fly-prev .bird-3 .bird-wing-top { animation: flapTop 0.44s cubic-bezier(0.42, 0.05, 0.58, 0.95) 0.24s infinite; }
 #lac-flight.fly-next .bird-3 .bird-wing-bot,
-#lac-flight.fly-prev .bird-3 .bird-wing-bot { animation: flapBot 0.38s ease-in-out 0.22s infinite; }
+#lac-flight.fly-prev .bird-3 .bird-wing-bot { animation: flapBot 0.44s cubic-bezier(0.42, 0.05, 0.58, 0.95) 0.24s infinite; }
 #lac-flight.fly-next .bird-3 .bird-rig,
-#lac-flight.fly-prev .bird-3 .bird-rig      { animation: bodyBob 0.38s ease-in-out 0.22s infinite; }
+#lac-flight.fly-prev .bird-3 .bird-rig      { animation: bodyBob 0.44s cubic-bezier(0.42, 0.05, 0.58, 0.95) 0.24s infinite; }
 
 #lac-flight.fly-next .bird-4 .bird-wing-top,
-#lac-flight.fly-prev .bird-4 .bird-wing-top { animation: flapTop 0.35s ease-in-out 0.06s infinite; }
+#lac-flight.fly-prev .bird-4 .bird-wing-top { animation: flapTop 0.38s cubic-bezier(0.42, 0.05, 0.58, 0.95) 0.08s infinite; }
 #lac-flight.fly-next .bird-4 .bird-wing-bot,
-#lac-flight.fly-prev .bird-4 .bird-wing-bot { animation: flapBot 0.35s ease-in-out 0.06s infinite; }
+#lac-flight.fly-prev .bird-4 .bird-wing-bot { animation: flapBot 0.38s cubic-bezier(0.42, 0.05, 0.58, 0.95) 0.08s infinite; }
 #lac-flight.fly-next .bird-4 .bird-rig,
-#lac-flight.fly-prev .bird-4 .bird-rig      { animation: bodyBob 0.35s ease-in-out 0.06s infinite; }
+#lac-flight.fly-prev .bird-4 .bird-rig      { animation: bodyBob 0.38s cubic-bezier(0.42, 0.05, 0.58, 0.95) 0.08s infinite; }
 
 #lac-flight.fly-next .bird-5 .bird-wing-top,
-#lac-flight.fly-prev .bird-5 .bird-wing-top { animation: flapTop 0.30s ease-in-out 0.17s infinite; }
+#lac-flight.fly-prev .bird-5 .bird-wing-top { animation: flapTop 0.36s cubic-bezier(0.42, 0.05, 0.58, 0.95) 0.19s infinite; }
 #lac-flight.fly-next .bird-5 .bird-wing-bot,
-#lac-flight.fly-prev .bird-5 .bird-wing-bot { animation: flapBot 0.30s ease-in-out 0.17s infinite; }
+#lac-flight.fly-prev .bird-5 .bird-wing-bot { animation: flapBot 0.36s cubic-bezier(0.42, 0.05, 0.58, 0.95) 0.19s infinite; }
 #lac-flight.fly-next .bird-5 .bird-rig,
-#lac-flight.fly-prev .bird-5 .bird-rig      { animation: bodyBob 0.30s ease-in-out 0.17s infinite; }
+#lac-flight.fly-prev .bird-5 .bird-rig      { animation: bodyBob 0.36s cubic-bezier(0.42, 0.05, 0.58, 0.95) 0.19s infinite; }
 
 @keyframes flapTop {
-  0%, 100% { transform: scaleY(1.28) rotate(-22deg) skewX(-10deg); }
-  48%      { transform: scaleY(0.14) rotate(28deg) skewX(15deg); }
+  0%, 100% { transform: scaleY(1.32) rotate(-24deg) skewX(-11deg); }
+  50%      { transform: scaleY(0.12) rotate(30deg) skewX(16deg); }
 }
 @keyframes flapBot {
-  0%, 100% { transform: scaleY(0.16) rotate(26deg) skewX(12deg); }
-  48%      { transform: scaleY(1.34) rotate(-22deg) skewX(-10deg); }
+  0%, 100% { transform: scaleY(0.14) rotate(28deg) skewX(13deg); }
+  50%      { transform: scaleY(1.36) rotate(-24deg) skewX(-11deg); }
 }
 @keyframes bodyBob {
-  0%, 100% { transform: translateY(7px) rotate(2.6deg); }
-  48%      { transform: translateY(-10px) rotate(-3.2deg); }
+  0%, 100% { transform: translateY(8px) rotate(2.8deg); }
+  50%      { transform: translateY(-11px) rotate(-3.4deg); }
 }
 
 #lac-flight .gold-sweep {
@@ -484,89 +484,89 @@ html, body {
 
 /* Bird 1: Sovereign Hero swooping dynamically bottom-left -> glowing center crest -> top-right */
 @keyframes pathBird1Next {
-  0%   { transform: translate(-480px, 470px) scale(0.72) rotate(-14deg); opacity: 0; }
+  0%   { transform: translate(-480px, 455px) scale(0.74) rotate(-14deg); opacity: 0; }
   15%  { opacity: 1; }
-  48%  { transform: translate(420px, 240px) scale(1.18) rotate(-8deg); opacity: 1; }
+  48%  { transform: translate(405px, 238px) scale(1.16) rotate(-8deg); opacity: 1; }
   82%  { opacity: 0.96; }
-  100% { transform: translate(1380px, 20px) scale(0.94) rotate(-18deg); opacity: 0; }
+  100% { transform: translate(1380px, 35px) scale(0.94) rotate(-17deg); opacity: 0; }
 }
 @keyframes pathBird1Prev {
-  0%   { transform: translate(1380px, 470px) scaleX(-1) scale(0.72) rotate(-14deg); opacity: 0; }
+  0%   { transform: translate(1380px, 455px) scaleX(-1) scale(0.74) rotate(-14deg); opacity: 0; }
   15%  { opacity: 1; }
-  48%  { transform: translate(420px, 240px) scaleX(-1) scale(1.18) rotate(-8deg); opacity: 1; }
+  48%  { transform: translate(405px, 238px) scaleX(-1) scale(1.16) rotate(-8deg); opacity: 1; }
   82%  { opacity: 0.96; }
-  100% { transform: translate(-480px, 20px) scaleX(-1) scale(0.94) rotate(-18deg); opacity: 0; }
+  100% { transform: translate(-480px, 35px) scaleX(-1) scale(0.94) rotate(-17deg); opacity: 0; }
 }
 
-/* Bird 2: High Sky Wingman diving gently then climbing sharply across the upper sky */
+/* Bird 2: High Sky Wingman soaring cleanly across top sky lane (well above Bird 1) */
 @keyframes pathBird2Next {
-  0%   { transform: translate(-360px, 95px) scale(0.78) rotate(8deg); opacity: 0; }
+  0%   { transform: translate(-360px, 118px) scale(0.78) rotate(5deg); opacity: 0; }
   18%  { opacity: 0.94; }
-  50%  { transform: translate(470px, 55px) scale(1.04) rotate(-6deg); opacity: 0.96; }
-  100% { transform: translate(1380px, -60px) scale(0.86) rotate(-15deg); opacity: 0; }
+  50%  { transform: translate(290px, 38px) scale(1.02) rotate(-7deg); opacity: 0.96; }
+  100% { transform: translate(1380px, -68px) scale(0.86) rotate(-15deg); opacity: 0; }
 }
 @keyframes pathBird2Prev {
-  0%   { transform: translate(1380px, 95px) scaleX(-1) scale(0.78) rotate(8deg); opacity: 0; }
+  0%   { transform: translate(1380px, 118px) scaleX(-1) scale(0.78) rotate(5deg); opacity: 0; }
   18%  { opacity: 0.94; }
-  50%  { transform: translate(470px, 55px) scaleX(-1) scale(1.04) rotate(-6deg); opacity: 0.96; }
-  100% { transform: translate(-360px, -60px) scaleX(-1) scale(0.86) rotate(-15deg); opacity: 0; }
+  50%  { transform: translate(290px, 38px) scaleX(-1) scale(1.02) rotate(-7deg); opacity: 0.96; }
+  100% { transform: translate(-360px, -68px) scaleX(-1) scale(0.86) rotate(-15deg); opacity: 0; }
 }
 
-/* Bird 3: Lower Swooping Guardian sweeping beneath the bronze drum then climbing right */
+/* Bird 3: Lower Swooping Guardian sweeping beneath the bronze drum (well below Bird 1) */
 @keyframes pathBird3Next {
-  0%   { transform: translate(-400px, 575px) scale(0.82) rotate(-6deg); opacity: 0; }
+  0%   { transform: translate(-400px, 605px) scale(0.82) rotate(-5deg); opacity: 0; }
   18%  { opacity: 0.92; }
-  52%  { transform: translate(520px, 495px) scale(1.08) rotate(-10deg); opacity: 0.95; }
-  100% { transform: translate(1400px, 270px) scale(0.88) rotate(-16deg); opacity: 0; }
+  52%  { transform: translate(505px, 525px) scale(1.06) rotate(-9deg); opacity: 0.95; }
+  100% { transform: translate(1400px, 345px) scale(0.88) rotate(-15deg); opacity: 0; }
 }
 @keyframes pathBird3Prev {
-  0%   { transform: translate(1400px, 575px) scaleX(-1) scale(0.82) rotate(-6deg); opacity: 0; }
+  0%   { transform: translate(1400px, 605px) scaleX(-1) scale(0.82) rotate(-5deg); opacity: 0; }
   18%  { opacity: 0.92; }
-  52%  { transform: translate(520px, 495px) scaleX(-1) scale(1.08) rotate(-10deg); opacity: 0.95; }
-  100% { transform: translate(-400px, 270px) scaleX(-1) scale(0.88) rotate(-16deg); opacity: 0; }
+  52%  { transform: translate(505px, 525px) scaleX(-1) scale(1.06) rotate(-9deg); opacity: 0.95; }
+  100% { transform: translate(-400px, 345px) scaleX(-1) scale(0.88) rotate(-15deg); opacity: 0; }
 }
 
-/* Bird 4: Counter-Swooping Opposite Bird crossing RIGHT -> LEFT in dramatic 3D S-curve */
+/* Bird 4: Upper-Right Counter-Swooper crossing RIGHT -> LEFT cleanly above Bird 1 */
 @keyframes pathBird4Next {
-  0%   { transform: translate(1360px, 145px) scaleX(-1) scale(0.74) rotate(12deg); opacity: 0; }
-  18%  { opacity: 0.78; }
-  50%  { transform: translate(500px, 385px) scaleX(-1) scale(0.96) rotate(4deg); opacity: 0.82; }
-  100% { transform: translate(-340px, 480px) scaleX(-1) scale(0.8) rotate(-8deg); opacity: 0; }
+  0%   { transform: translate(1360px, 68px) scaleX(-1) scale(0.76) rotate(9deg); opacity: 0; }
+  18%  { opacity: 0.84; }
+  50%  { transform: translate(690px, 128px) scaleX(-1) scale(0.96) rotate(5deg); opacity: 0.88; }
+  100% { transform: translate(-340px, 265px) scaleX(-1) scale(0.82) rotate(-4deg); opacity: 0; }
 }
 @keyframes pathBird4Prev {
-  0%   { transform: translate(-340px, 145px) scale(0.74) rotate(12deg); opacity: 0; }
-  18%  { opacity: 0.78; }
-  50%  { transform: translate(500px, 385px) scale(0.96) rotate(4deg); opacity: 0.82; }
-  100% { transform: translate(1360px, 480px) scale(0.8) rotate(-8deg); opacity: 0; }
+  0%   { transform: translate(-340px, 68px) scale(0.76) rotate(9deg); opacity: 0; }
+  18%  { opacity: 0.84; }
+  50%  { transform: translate(690px, 128px) scale(0.96) rotate(5deg); opacity: 0.88; }
+  100% { transform: translate(1360px, 265px) scale(0.82) rotate(-4deg); opacity: 0; }
 }
 
-/* Bird 5: Distant Golden Herald gliding across far background horizon */
+/* Bird 5: Lower-Right Deep Counter-Swooper gliding across lower background horizon */
 @keyframes pathBird5Next {
-  0%   { transform: translate(-240px, 22px) scale(0.75) rotate(6deg); opacity: 0; }
-  20%  { opacity: 0.56; }
-  60%  { opacity: 0.52; }
-  100% { transform: translate(1380px, 175px) scale(0.92) rotate(10deg); opacity: 0; }
+  0%   { transform: translate(1340px, 555px) scaleX(-1) scale(0.74) rotate(-6deg); opacity: 0; }
+  20%  { opacity: 0.58; }
+  60%  { opacity: 0.54; }
+  100% { transform: translate(-280px, 475px) scaleX(-1) scale(0.88) rotate(4deg); opacity: 0; }
 }
 @keyframes pathBird5Prev {
-  0%   { transform: translate(1380px, 22px) scaleX(-1) scale(0.75) rotate(6deg); opacity: 0; }
-  20%  { opacity: 0.56; }
-  60%  { opacity: 0.52; }
-  100% { transform: translate(-240px, 175px) scaleX(-1) scale(0.92) rotate(10deg); opacity: 0; }
+  0%   { transform: translate(-280px, 555px) scale(0.74) rotate(-6deg); opacity: 0; }
+  20%  { opacity: 0.58; }
+  60%  { opacity: 0.54; }
+  100% { transform: translate(1340px, 475px) scale(0.88) rotate(4deg); opacity: 0; }
 }
 @keyframes sweepNext {
   0%   { left: -55%; opacity: 0; }
-  28%  { opacity: 1; }
+  28%  { opacity: 0.85; }
   100% { left: 145%; opacity: 0; }
 }
 @keyframes sweepPrev {
   0%   { left: 145%; opacity: 0; }
-  28%  { opacity: 1; }
+  28%  { opacity: 0.85; }
   100% { left: -55%; opacity: 0; }
 }
 @keyframes goldFlashPeak {
-  0%   { opacity: 0; transform: scale(0.75); }
-  28%  { opacity: 0.88; transform: scale(1.06); }
-  100% { opacity: 0; transform: scale(1.32); }
+  0%   { opacity: 0; transform: scale(0.78); }
+  28%  { opacity: 0.46; transform: scale(1.06); }
+  100% { opacity: 0; transform: scale(1.28); }
 }
 
 /* Gentle Living Glide for Ambient Chim Lạc on Slides */
