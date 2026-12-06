@@ -238,7 +238,32 @@
   });
   lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
 
-  // 11. Controls, Keyboard & Touch Swipe
+  // 11. Export All 16 Slides to PDF (Full-Bleed 16:9)
+  function prepareForPrint() {
+    lightbox.classList.remove('open');
+    overview.classList.remove('open');
+    notesDrawer.classList.remove('open');
+    // Ensure all animated KPI counters display their final verified numbers on PDF
+    document.querySelectorAll('[data-count]').forEach((el) => {
+      const target = parseFloat(el.dataset.count);
+      const decimals = parseInt(el.dataset.decimals || '0', 10);
+      el.textContent = decimals > 0
+        ? target.toFixed(decimals).replace('.', ',')
+        : Math.round(target).toLocaleString('vi-VN');
+    });
+  }
+
+  function exportAllToPDF() {
+    prepareForPrint();
+    if (document.fullscreenElement) {
+      document.exitFullscreen?.().finally(() => setTimeout(() => window.print(), 180));
+    } else {
+      window.print();
+    }
+  }
+  window.addEventListener('beforeprint', prepareForPrint);
+
+  // 12. Controls, Keyboard & Touch Swipe
   document.getElementById('btn-prev').addEventListener('click', () => goTo(current - 1));
   document.getElementById('btn-next').addEventListener('click', () => goTo(current + 1));
   document.getElementById('btn-notes').addEventListener('click', () => notesDrawer.classList.toggle('open'));
@@ -248,6 +273,7 @@
     if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
     else document.exitFullscreen?.();
   });
+  document.getElementById('btn-pdf')?.addEventListener('click', exportAllToPDF);
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
@@ -274,6 +300,9 @@
     } else if (e.key.toLowerCase() === 'f') {
       if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
       else document.exitFullscreen?.();
+    } else if (e.key.toLowerCase() === 'p') {
+      e.preventDefault();
+      exportAllToPDF();
     } else if (e.key.toLowerCase() === 'r') {
       const s = slides[current];
       s.classList.remove('active');

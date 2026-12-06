@@ -2059,6 +2059,13 @@ html, body {
   transition: background 0.2s, color 0.2s;
 }
 .hud-btn:hover { background: var(--gold); color: var(--crimson-velvet); }
+.hud-btn--gold {
+  background: linear-gradient(135deg, rgba(212, 163, 55, 0.28), rgba(176, 128, 30, 0.42));
+  border-color: var(--gold-light);
+  color: #fff6d2;
+  font-weight: 700;
+}
+.hud-btn--gold:hover { background: var(--gold-light); color: var(--crimson-velvet); }
 #hud-counter { color: #fff; font-size: 12px; font-weight: 700; min-width: 48px; text-align: center; }
 
 #notes-drawer {
@@ -2126,4 +2133,100 @@ html, body {
   padding: 10px;
   border: 2px solid var(--gold);
   box-shadow: 0 28px 90px rgba(0, 0, 0, 0.85);
+}
+
+/* ============================================================================
+   PRINT / EXPORT ALL 16 SLIDES TO FULL-BLEED 16:9 PDF
+   ============================================================================ */
+@page {
+  size: 1280px 720px;
+  margin: 0;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html, body {
+    width: 1280px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #1a0204 !important;
+  }
+
+  #viewport {
+    display: block !important;
+    width: 1280px !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  #deck {
+    display: block !important;
+    width: 1280px !important;
+    min-width: 1280px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    transform: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  #hud,
+  #progress-bar,
+  #notes-drawer,
+  #overview,
+  #lightbox,
+  #curtain-overlay,
+  #lac-flight,
+  #gold-dust {
+    display: none !important;
+  }
+
+  .slide {
+    position: relative !important;
+    inset: auto !important;
+    display: block !important;
+    width: 1280px !important;
+    height: 720px !important;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+    overflow: hidden !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .slide:last-of-type {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  /* Ensure every animated element is 100% visible on every printed slide */
+  .anim-up,
+  .anim-left,
+  .anim-right,
+  .anim-zoom {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .anim-draw {
+    transform: scaleX(1) !important;
+  }
+
+  /* Guarantee crisp gold titles on dark slides across all PDF viewers */
+  .slide--dark .slide-title,
+  .text-gold-grad {
+    color: #f6d97e !important;
+    -webkit-text-fill-color: #f6d97e !important;
+    background: none !important;
+  }
 }
