@@ -1229,7 +1229,7 @@ body.modal-open #viewport {
 .hero-base-mist {
   position: absolute;
   left: 50%;
-  bottom: 4px;
+  bottom: 22px;
   width: 470px;
   height: 150px;
   margin-left: -235px;
@@ -1245,7 +1245,7 @@ body.modal-open #viewport {
 }
 .hero-base-lotus {
   position: absolute;
-  bottom: 10px;
+  bottom: 30px;
   height: auto;
   pointer-events: none;
   z-index: 10;
@@ -1253,27 +1253,27 @@ body.modal-open #viewport {
 }
 .hero-base-lotus--left {
   width: 162px;
-  left: -14px;
-  opacity: 0.78;
+  left: -12px;
+  opacity: 0.8;
   transform: rotate(-4deg);
 }
 .hero-base-lotus--right {
   width: 142px;
   right: 4px;
-  bottom: 8px;
-  opacity: 0.62;
+  bottom: 28px;
+  opacity: 0.64;
   transform: scaleX(-1) rotate(-7deg);
 }
 .hero-base-filigree {
   position: absolute;
   left: 50%;
-  bottom: 10px;
+  bottom: 30px;
   width: 446px;
   height: 106px;
   margin-left: -223px;
   pointer-events: none;
   z-index: 11;
-  filter: drop-shadow(0 0 10px rgba(250, 224, 140, 0.42));
+  filter: drop-shadow(0 0 10px rgba(250, 224, 140, 0.44));
 }
 .hero-content {
   display: flex;
