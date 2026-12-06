@@ -1671,37 +1671,46 @@ html, body {
 
 #hud {
   position: fixed;
-  bottom: 14px;
-  left: 50%;
-  transform: translateX(-50%) translateY(8px);
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%) translateX(-10px);
   display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 14px;
-  background: rgba(24, 3, 5, 0.9);
-  border: 1px solid rgba(212, 163, 55, 0.5);
-  border-radius: 999px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+  padding: 12px 9px;
+  background: rgba(24, 3, 5, 0.92);
+  border: 1px solid rgba(212, 163, 55, 0.52);
+  border-radius: 16px;
   backdrop-filter: blur(12px);
   z-index: 95;
   opacity: 0;
   transition: opacity 0.28s ease, transform 0.28s ease;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
 }
-#hud:hover, body.show-hud #hud { opacity: 1; transform: translateX(-50%) translateY(0); }
+#hud:hover, body.show-hud #hud { opacity: 1; transform: translateY(-50%) translateX(0); }
+.hud-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
 .hud-btn {
   background: transparent;
   border: 1px solid rgba(212, 163, 55, 0.32);
   color: var(--gold-light);
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
-  padding: 5px 11px;
-  border-radius: 999px;
+  padding: 6px 10px;
+  border-radius: 10px;
   cursor: pointer;
+  text-align: center;
+  white-space: nowrap;
   transition: background 0.2s, color 0.2s;
 }
 .hud-btn:hover { background: var(--gold); color: var(--crimson-velvet); }
-#hud-counter { color: #fff; font-size: 12.5px; font-weight: 600; min-width: 56px; text-align: center; }
+#hud-counter { color: #fff; font-size: 12px; font-weight: 700; min-width: 48px; text-align: center; }
 
 #notes-drawer {
   position: fixed;

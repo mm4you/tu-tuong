@@ -320,10 +320,10 @@
 
   let hudTimer = null;
   document.addEventListener('mousemove', (e) => {
-    if (e.clientY > window.innerHeight - 95) {
+    if (e.clientX < 120) {
       document.body.classList.add('show-hud');
       clearTimeout(hudTimer);
-      hudTimer = setTimeout(() => document.body.classList.remove('show-hud'), 2400);
+      hudTimer = setTimeout(() => document.body.classList.remove('show-hud'), 2600);
     }
   });
 
