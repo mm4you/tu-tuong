@@ -17,6 +17,8 @@
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
   const vaultModal = document.getElementById('vault-modal');
+  const introOverlay = document.getElementById('intro-overlay');
+  const introVideo = document.getElementById('intro-video');
   const curtain = document.getElementById('curtain-overlay');
   const lacFlight = document.getElementById('lac-flight');
   const timerBtn = document.getElementById('btn-timer');
@@ -378,9 +380,66 @@
   }
 
   function syncModalState() {
-    const anyModal = overview.classList.contains('open') || (vaultModal?.classList.contains('open') ?? false);
+    const anyModal =
+      overview.classList.contains('open') ||
+      (vaultModal?.classList.contains('open') ?? false) ||
+      (introOverlay?.classList.contains('open') ?? false);
     document.body.classList.toggle('modal-open', anyModal);
   }
+
+  // Intro Video Cinema Player (Option 2: triggered on demand via HUD button or key I)
+  function openIntro() {
+    if (!introOverlay || !introVideo) return;
+    overview.classList.remove('open');
+    notesDrawer.classList.remove('open');
+    vaultModal?.classList.remove('open');
+    lightbox.classList.remove('open');
+    introOverlay.classList.add('open');
+    introOverlay.setAttribute('aria-hidden', 'false');
+    syncModalState();
+    try {
+      introVideo.currentTime = 0;
+      introVideo.muted = false;
+      const p = introVideo.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          introVideo.controls = true;
+        });
+      }
+    } catch {}
+  }
+
+  function closeIntro(jumpToCover = true) {
+    if (!introOverlay || !introOverlay.classList.contains('open')) return;
+    introOverlay.classList.remove('open');
+    introOverlay.setAttribute('aria-hidden', 'true');
+    if (introVideo) {
+      try {
+        introVideo.pause();
+        introVideo.currentTime = 0;
+      } catch {}
+    }
+    syncModalState();
+    if (jumpToCover) {
+      if (current !== 0) {
+        goTo(0, true);
+      } else {
+        const s = slides[0];
+        s.classList.remove('active');
+        void s.offsetWidth;
+        s.classList.add('active');
+      }
+    }
+  }
+
+  introVideo?.addEventListener('ended', () => closeIntro(true));
+  document.getElementById('btn-intro')?.addEventListener('click', openIntro);
+  document.getElementById('btn-intro-skip')?.addEventListener('click', () => closeIntro(true));
+  document.getElementById('btn-intro-replay')?.addEventListener('click', () => {
+    if (!introVideo) return;
+    introVideo.currentTime = 0;
+    introVideo.play().catch(() => {});
+  });
 
   // 12. Controls, Keyboard & Touch Swipe
   document.getElementById('btn-prev').addEventListener('click', () => goTo(current - 1));
@@ -408,9 +467,15 @@
     if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
     else document.exitFullscreen?.();
   });
-  document.getElementById('btn-pdf')?.addEventListener('click', exportAllToPDF);
 
   document.addEventListener('keydown', (e) => {
+    if (introOverlay?.classList.contains('open')) {
+      if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        closeIntro(true);
+      }
+      return;
+    }
     if (e.key === 'Escape') {
       if (lightbox.classList.contains('open')) {
         lightbox.classList.remove('open');
@@ -441,12 +506,12 @@
     } else if (e.key.toLowerCase() === 'k') {
       vaultModal?.classList.toggle('open');
       syncModalState();
+    } else if (e.key.toLowerCase() === 'i') {
+      e.preventDefault();
+      openIntro();
     } else if (e.key.toLowerCase() === 'f') {
       if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
       else document.exitFullscreen?.();
-    } else if (e.key.toLowerCase() === 'p') {
-      e.preventDefault();
-      exportAllToPDF();
     } else if (e.key.toLowerCase() === 'r') {
       const s = slides[current];
       s.classList.remove('active');

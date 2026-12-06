@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;1,400&amp;family=Playfair+Display:ital,wght@0,700;1,700&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=aura5" />
+  <link rel="stylesheet" href="style.css?v=intro1" />
 </head>
 <body>
   <div id="viewport">
@@ -804,7 +804,7 @@
     <button class="hud-btn" id="btn-grid" title="Tổng quan 17 slide (G)">Danh sách (G)</button>
     <button class="hud-btn" id="btn-vault" title="Mở Kho tư liệu, nguồn tham khảo & bằng chứng (K)">Kho tư liệu (K)</button>
     <button class="hud-btn" id="btn-fs" title="Toàn màn hình (F)">Toàn màn hình (F)</button>
-    <button class="hud-btn hud-btn--gold" id="btn-pdf" title="In / Lưu toàn bộ 17 slide ra file PDF (P)">Xuất PDF (P)</button>
+    <button class="hud-btn hud-btn--gold" id="btn-intro" title="Phát video Intro mở màn Nhóm 1 (I)">▶ Intro (I)</button>
   </nav>
 
   <aside id="notes-drawer">
@@ -1029,6 +1029,14 @@
 
   <div id="lightbox"><img decoding="async" id="lightbox-img" src="" alt="Tư liệu phóng to" /></div>
 
-  <script src="app.js?v=perf2"></script>
+  <div id="intro-overlay" aria-hidden="true">
+    <video id="intro-video" preload="none" playsinline src="assets/intro_nhom1.mp4"></video>
+    <div class="intro-controls">
+      <button class="hud-btn" id="btn-intro-replay" title="Phát lại từ đầu">↻ Phát lại</button>
+      <button class="hud-btn hud-btn--gold" id="btn-intro-skip" title="Vào ngay Slide 1 (Esc / Space)">Bỏ qua → Slide 1</button>
+    </div>
+  </div>
+
+  <script src="app.js?v=intro1"></script>
 </body>
 </html>
