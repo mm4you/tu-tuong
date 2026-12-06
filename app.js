@@ -34,7 +34,7 @@
     });
   }
 
-  // Trigger Epic Multi-Layer Chim Lạc (5 Articulated Flapping Birds) + Trống Đồng Surge Transition
+  // Trigger Sleek Cinematic Chim Lạc Fly-By (1 Giant Corner Hero + 5 Upper-Sky Flock)
   let flightTimer = null;
   function playLacFlyBy(goingForward) {
     if (!lacFlight) return;
@@ -47,7 +47,7 @@
     flightTimer = setTimeout(() => {
       lacFlight.classList.remove('fly-next', 'fly-prev');
       deck.classList.remove('drum-surge');
-    }, 2300);
+    }, 1450);
   }
 
   let current = 0;
@@ -169,8 +169,8 @@
       applySwap();
     } else if (!fromOverview) {
       playLacFlyBy(goingForward);
-      // Swap slide cleanly at the climax of the Trống Đồng + Chim Lạc + golden flash burst
-      switchTimer = setTimeout(applySwap, 720);
+      // Swap slide smoothly right as the giant foreground Chim Lạc sweeps across center
+      switchTimer = setTimeout(applySwap, 420);
     } else {
       applySwap();
     }
