@@ -41,9 +41,10 @@
     if (transRaf) cancelAnimationFrame(transRaf);
 
     const sparks = [];
-    const trail = [];
+    const trailHero = [];
+    const trailCross = [];
     const startTime = performance.now();
-    const duration = 2150;
+    const duration = 2200;
     let burst1Done = false;
     let burst2Done = false;
 
@@ -91,51 +92,54 @@
       transCtx.clearRect(0, 0, 1280, 720);
       transCtx.globalCompositeOperation = 'lighter';
 
-      // Track approximate Hero Chim Lạc sweeping arc
+      // Track Bird 1 (Hero rising arc) + Bird 4 (Counter-swooping crossing arc)
       const dir = goingForward ? 1 : -1;
       const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-      const birdX = goingForward ? (-120 + ease * 1580) : (1400 - ease * 1580);
-      const birdY = 470 - ease * 270 - Math.sin(ease * Math.PI) * 58;
+      const bird1X = goingForward ? (-240 + ease * 1760) : (1520 - ease * 1760);
+      const bird1Y = 550 - ease * 420 - Math.sin(ease * Math.PI) * 55;
 
-      if (t > 0.08 && t < 0.84) {
-        trail.push({ x: birdX, y: birdY, age: 0 });
-        if (trail.length > 34) trail.shift();
-        spawnWingSparks(birdX, birdY, dir, 5);
+      const bird4X = goingForward ? (1420 - ease * 1680) : (-140 + ease * 1680);
+      const bird4Y = 215 + ease * 330 + Math.sin(ease * Math.PI) * 45;
+
+      if (t > 0.06 && t < 0.86) {
+        trailHero.push({ x: bird1X, y: bird1Y });
+        if (trailHero.length > 34) trailHero.shift();
+        spawnWingSparks(bird1X, bird1Y, dir, 4);
+
+        trailCross.push({ x: bird4X, y: bird4Y });
+        if (trailCross.length > 26) trailCross.shift();
+        spawnWingSparks(bird4X, bird4Y, -dir, 2);
       }
 
       // Twin radial golden drum bursts synced with the expanding shockwave rings
       if (!burst1Done && elapsed >= 260) {
         burst1Done = true;
-        spawnRadialBurst(56, 3.2, 8.8);
+        spawnRadialBurst(64, 3.4, 9.2);
       }
       if (!burst2Done && elapsed >= 560) {
         burst2Done = true;
-        spawnRadialBurst(48, 2.6, 7.6);
+        spawnRadialBurst(52, 2.8, 8.0);
       }
 
-      // Draw luminous tapered golden ribbon trailing behind Chim Lạc
-      if (trail.length > 3) {
-        for (let i = 1; i < trail.length; i++) {
-          const p0 = trail[i - 1];
-          const p1 = trail[i];
-          const ratio = i / trail.length;
-          const fade = Math.max(0, 1 - t * 1.12);
+      // Helper to render luminous tapered golden ribbons behind crossing birds
+      const drawRibbon = (pts, widthScale, alphaScale) => {
+        if (pts.length < 4) return;
+        const fade = Math.max(0, 1 - t * 1.1);
+        for (let i = 1; i < pts.length; i++) {
+          const p0 = pts[i - 1];
+          const p1 = pts[i];
+          const ratio = i / pts.length;
           transCtx.beginPath();
           transCtx.moveTo(p0.x, p0.y);
           transCtx.lineTo(p1.x, p1.y);
-          transCtx.strokeStyle = `rgba(255, 226, 134, ${(ratio * 0.42 * fade).toFixed(3)})`;
-          transCtx.lineWidth = ratio * 16;
+          transCtx.strokeStyle = `rgba(255, 226, 134, ${(ratio * alphaScale * fade).toFixed(3)})`;
+          transCtx.lineWidth = ratio * widthScale;
           transCtx.lineCap = 'round';
           transCtx.stroke();
-
-          transCtx.beginPath();
-          transCtx.moveTo(p0.x, p0.y - 34);
-          transCtx.lineTo(p1.x, p1.y - 34);
-          transCtx.strokeStyle = `rgba(255, 246, 200, ${(ratio * 0.24 * fade).toFixed(3)})`;
-          transCtx.lineWidth = ratio * 6;
-          transCtx.stroke();
         }
-      }
+      };
+      drawRibbon(trailHero, 15, 0.42);
+      drawRibbon(trailCross, 9, 0.28);
 
       // Update & draw blazing golden embers
       for (let i = sparks.length - 1; i >= 0; i--) {
