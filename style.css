@@ -1984,6 +1984,144 @@ body.modal-open #viewport {
 .closing-lotus img { position: relative; z-index: 2; max-height: 465px; filter: drop-shadow(0 16px 36px rgba(0, 0, 0, 0.5)); }
 
 /* ============================================================================
+   SLIDE 17: INTERACTIVE GAME QR CODE (cl.umt.media)
+   ============================================================================ */
+.qr-slide-grid {
+  position: relative;
+  z-index: 5;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 410px;
+  align-items: center;
+  padding: 68px 74px 44px;
+  gap: 48px;
+}
+.qr-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.qr-title {
+  font-family: var(--font-serif);
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1.16;
+}
+.qr-desc {
+  font-size: 18px;
+  line-height: 1.62;
+  color: rgba(253, 248, 238, 0.94);
+  max-width: 600px;
+  margin-bottom: 28px;
+}
+.qr-desc strong {
+  color: var(--gold-light);
+}
+.qr-url-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 32px;
+  background: linear-gradient(135deg, #fff1b8 0%, #dfa93c 52%, #ab7a1a 100%);
+  color: var(--crimson-velvet);
+  text-decoration: none;
+  font-family: var(--font-serif);
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  border: 2px solid #fff6cf;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: transform 0.25s var(--ease-out-expo), box-shadow 0.25s ease;
+}
+.qr-url-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(250, 224, 140, 0.28), 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+.qr-url-arrow {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+.qr-steps {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.qr-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 14px;
+  background: rgba(46, 3, 6, 0.72);
+  border: 1px solid rgba(242, 204, 114, 0.45);
+  color: var(--ivory);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.qr-step span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(135deg, #fce596, #c69128);
+  color: var(--crimson-velvet);
+  font-family: var(--font-serif);
+  font-size: 12px;
+  font-weight: 700;
+}
+.qr-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.qr-pedestal {
+  width: 392px;
+  background: linear-gradient(180deg, rgba(64, 5, 9, 0.92), rgba(34, 2, 4, 0.96));
+  border: 2px solid var(--gold-light);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.56), 0 0 0 6px rgba(212, 163, 55, 0.14);
+  overflow: hidden;
+  text-align: center;
+}
+.qr-pedestal__hdr {
+  padding: 12px 18px;
+  background: linear-gradient(90deg, var(--crimson-deep), var(--crimson-bright), var(--crimson-deep));
+  border-bottom: 2px solid var(--gold);
+  color: var(--gold-light);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+.qr-pedestal__mat {
+  margin: 20px 24px 16px;
+  padding: 12px;
+  background: #ffffff;
+  border: 2px solid var(--gold);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+}
+.qr-pedestal__mat img {
+  display: block;
+  width: 316px;
+  height: 316px;
+  margin: 0 auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+.qr-pedestal__foot {
+  padding: 0 18px 18px;
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: var(--gold-light);
+}
+
+/* ============================================================================
    SLIDES 17-19: SCHOLARLY BIBLIOGRAPHY
    ============================================================================ */
 .ref-list { display: flex; flex-direction: column; gap: 12px; }
