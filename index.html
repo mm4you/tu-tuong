@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=epic7" />
+  <link rel="stylesheet" href="style.css?v=epic8" />
 </head>
 <body>
   <div id="viewport">
@@ -738,6 +738,7 @@
     <button class="hud-btn" id="btn-timer" title="Bấm để bắt đầu / tạm dừng đồng hồ thuyết trình">⏱ 00:00</button>
     <button class="hud-btn" id="btn-notes" title="Ghi chú thuyết trình (N)">Ghi chú (N)</button>
     <button class="hud-btn" id="btn-grid" title="Tổng quan 16 slide (G)">Danh sách (G)</button>
+    <button class="hud-btn" id="btn-vault" title="Mở Kho tư liệu, nguồn tham khảo & bằng chứng (K)">Kho tư liệu (K)</button>
     <button class="hud-btn" id="btn-fs" title="Toàn màn hình (F)">Toàn màn hình (F)</button>
     <button class="hud-btn hud-btn--gold" id="btn-pdf" title="In / Lưu toàn bộ 16 slide ra file PDF (P)">Xuất PDF (P)</button>
   </nav>
@@ -755,8 +756,204 @@
     <div class="overview-grid" id="overview-grid"></div>
   </div>
 
+  <div id="vault-modal" aria-hidden="true">
+    <div class="vault-topbar">
+      <div class="vault-topbar__title">
+        <img src="assets/gold_star.png" alt="" />
+        <span>KHO TƯ LIỆU, NGUỒN THAM KHẢO &amp; BẰNG CHỨNG GỐC — NHÓM 1 (GED104V1)</span>
+      </div>
+      <div class="vault-topbar__actions">
+        <button class="hud-btn hud-btn--gold" id="btn-vault-pdf">Xuất PDF Kho tư liệu</button>
+        <button class="hud-btn" id="btn-vault-txt">Tải bản TXT</button>
+        <button class="hud-btn" id="btn-close-vault">Đóng (Esc)</button>
+      </div>
+    </div>
+
+    <div class="vault-scroll">
+      <article id="vault-sheet">
+        <header class="vs-header">
+          <div class="vs-kicker">HỌC PHẦN TƯ TƯỞNG HỒ CHÍ MINH (GED104V1) &nbsp;•&nbsp; NHÓM 1</div>
+          <h1 class="vs-title">Kho tư liệu, nguồn tham khảo &amp; bằng chứng gốc</h1>
+          <p class="vs-sub">Đề tài: <strong>Phòng, chống tham nhũng, tiêu cực trong Đảng và Nhà nước hiện nay — Quá trình vận dụng tư tưởng Hồ Chí Minh về Đảng Cộng sản Việt Nam</strong></p>
+        </header>
+
+        <!-- PHẦN A -->
+        <section class="vs-section">
+          <h2 class="vs-sec-title">A. Tư liệu gốc Hồ Chí Minh (Chính văn &amp; Lưu trữ lịch sử)</h2>
+
+          <div class="vs-card">
+            <div class="vs-card-head">
+              <span class="vs-badge">Slide 03</span>
+              <h3>Thư gửi Ủy ban nhân dân các kỳ, tỉnh, huyện và làng (17/10/1945)</h3>
+            </div>
+            <p class="vs-meta"><strong>Nguồn gốc:</strong> Chủ tịch Hồ Chí Minh • Đăng trên <em>Báo Cứu Quốc</em>, số 69, ngày 17/10/1945 (Trang 1 &amp; Trang 2) • Lưu trữ tại Thư viện Quốc gia Việt Nam.</p>
+            <blockquote class="vs-quote">
+              <div><strong>3) Hủ-hóa:</strong> “Ông ủy-viên đi xe hơi, rồi bà ủy-viên cho đến các cô các cậu ủy-viên, cũng dùng xe hơi của công. Thử hỏi những hao phí đó ai phải chịu?”</div>
+              <div style="margin-top:5px;"><strong>4) Tư-túng:</strong> “Kéo bè, kéo cánh, bà con bạn hữu mình, không tài năng gì cũng kéo vào chức này chức nọ...”</div>
+              <div style="margin-top:5px;"><strong>Lời kết:</strong> “Chúng ta phải ghi sâu những chữ «công bình chính trực» vào lòng. Mong các bạn tiến bộ. HỒ-CHÍ-MINH.”</div>
+            </blockquote>
+            <div class="vs-img-grid vs-img-grid--1">
+              <figure class="vs-fig" data-zoom="assets/cuuquoc_1945.png">
+                <img src="assets/cuuquoc_1945.png" alt="Báo Cứu Quốc số 69 ngày 17/10/1945" />
+                <figcaption>Bản scan gốc Trang 1 &amp; Trang 2 — Báo Cứu Quốc số 69 (17/10/1945), Thư viện Quốc gia Việt Nam.</figcaption>
+              </figure>
+            </div>
+            <ul class="vs-links">
+              <li>Lưu trữ báo chí gốc (Thư viện Quốc gia VN): <a href="http://baochi.nlv.gov.vn/baochi/cgi-bin/baochi?a=d&amp;d=WNyf19451017&amp;e=-------vi-20--1--img-txIN------" target="_blank" rel="noopener">http://baochi.nlv.gov.vn/baochi/cgi-bin/baochi?a=d&amp;d=WNyf19451017&amp;e=-------vi-20--1--img-txIN------</a></li>
+              <li>Toàn văn đối chiếu (Đảng bộ Satra): <a href="https://dangbosatra.vn/thu-bac-ho-gui-ubnd-cac-ky-tinh-huyen-va-lang/" target="_blank" rel="noopener">https://dangbosatra.vn/thu-bac-ho-gui-ubnd-cac-ky-tinh-huyen-va-lang/</a></li>
+            </ul>
+          </div>
+
+          <div class="vs-card">
+            <div class="vs-card-head">
+              <span class="vs-badge">Slide 04</span>
+              <h3>Đường cách mệnh (1927) &amp; Tư tưởng “Đảng ta là đạo đức, là văn minh”</h3>
+            </div>
+            <p class="vs-meta"><strong>Tác giả:</strong> Hồ Chí Minh • Khẳng định vai trò người cầm lái của Đảng, bản chất giai cấp công nhân gắn với phong trào yêu nước, và mục đích cầm quyền vì nhân dân.</p>
+            <ul class="vs-links">
+              <li>Hệ thống Tư liệu – Văn kiện Đảng Cộng sản Việt Nam: <a href="https://tulieuvankien.dangcongsan.vn/" target="_blank" rel="noopener">https://tulieuvankien.dangcongsan.vn/</a></li>
+            </ul>
+          </div>
+
+          <div class="vs-card">
+            <div class="vs-card-head">
+              <span class="vs-badge">Slide 05 &amp; 07</span>
+              <h3>“Nâng cao đạo đức cách mạng, quét sạch chủ nghĩa cá nhân” (03/02/1969)</h3>
+            </div>
+            <p class="vs-meta"><strong>Nguồn gốc:</strong> Chủ tịch Hồ Chí Minh (bút danh T.L.) • Đăng trên <em>Báo Nhân Dân</em>, số 5409, ngày 03/02/1969.</p>
+            <blockquote class="vs-quote">“Do cá nhân chủ nghĩa mà ngại gian khổ, khó khăn, sa vào tham ô, hủ hóa, lãng phí, xa hoa. Họ tham danh trục lợi, thích địa vị quyền hành... Phải kiên quyết quét sạch chủ nghĩa cá nhân, nâng cao đạo đức cách mạng, bồi dưỡng tư tưởng tập thể, tinh thần đoàn kết, tính tổ chức và tính kỷ luật.”</blockquote>
+            <ul class="vs-links">
+              <li>Cổng thông tin Báo Nhân Dân: <a href="https://nhandan.vn/" target="_blank" rel="noopener">https://nhandan.vn/</a></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- PHẦN B -->
+        <section class="vs-section">
+          <h2 class="vs-sec-title">B. Văn kiện Đảng &amp; Văn bản quy phạm pháp luật (2018 – 2026)</h2>
+
+          <div class="vs-card">
+            <div class="vs-card-head">
+              <span class="vs-badge">Slide 07, 08, 09, 10, 15</span>
+              <h3>Luật Phòng, chống tham nhũng số 36/2018/QH14 (VBHN 164/2026/VBHN-LQ-VPQH ngày 29/9/2026)</h3>
+            </div>
+            <p class="vs-meta"><strong>Các điều khoản trọng tâm:</strong> Điều 3 (khái niệm tham nhũng gắn với lợi dụng chức vụ, quyền hạn vì vụ lợi); Điều 15 (trách nhiệm giải trình); Khoản 1, Điều 23 (kiểm soát xung đột lợi ích).</p>
+            <blockquote class="vs-quote"><strong>Khoản 1, Điều 23:</strong> “Người được giao thực hiện nhiệm vụ, công vụ nếu biết hoặc buộc phải biết nhiệm vụ, công vụ được giao có xung đột lợi ích thì phải báo cáo người có thẩm quyền để xem xét, xử lý.”</blockquote>
+            <ul class="vs-links">
+              <li>Cơ sở dữ liệu Quốc gia về văn bản pháp luật: <a href="https://vbpl.vn/" target="_blank" rel="noopener">https://vbpl.vn/</a></li>
+              <li>Cổng thông tin điện tử Quốc hội: <a href="https://quochoi.vn/" target="_blank" rel="noopener">https://quochoi.vn/</a></li>
+            </ul>
+          </div>
+
+          <div class="vs-card">
+            <div class="vs-card-head">
+              <span class="vs-badge">Slide 08 &amp; 10</span>
+              <h3>Hệ thống văn kiện chỉ đạo của Trung ương Đảng &amp; Chính phủ</h3>
+            </div>
+            <ul class="vs-bullets">
+              <li><strong>Kết luận số 21-KL/TW (25/10/2021)</strong> của Ban Chấp hành Trung ương khóa XIII về đẩy mạnh xây dựng, chỉnh đốn Đảng và hệ thống chính trị.</li>
+              <li><strong>Quy định số 189-QĐ/TW</strong> của Bộ Chính trị về kiểm soát quyền lực, phòng, chống tham nhũng, tiêu cực trong quản lý, sử dụng tài chính, tài sản công.</li>
+              <li><strong>Nghị quyết số 193/NQ-CP (27/6/2025)</strong> của Chính phủ về phân công nhiệm vụ phòng, chống tham nhũng, tiêu cực.</li>
+              <li><strong>Nghị quyết số 04-NQ/TW khóa XIV (01/4/2026)</strong> nhấn mạnh phòng ngừa từ sớm, tự kiểm tra và trách nhiệm người đứng đầu.</li>
+            </ul>
+            <ul class="vs-links">
+              <li>Cổng thông tin điện tử Đảng Cộng sản Việt Nam: <a href="https://dangcongsan.vn/" target="_blank" rel="noopener">https://dangcongsan.vn/</a></li>
+              <li>Cổng thông tin điện tử Chính phủ: <a href="https://chinhphu.vn/" target="_blank" rel="noopener">https://chinhphu.vn/</a></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- PHẦN C -->
+        <section class="vs-section">
+          <h2 class="vs-sec-title">C. Bằng chứng vụ việc thực tế &amp; Số liệu thống kê (2025 – 2026)</h2>
+
+          <div class="vs-card">
+            <div class="vs-card-head">
+              <span class="vs-badge">Slide 11</span>
+              <h3>Kết luận thanh tra số 528/KL-TTCP (28/03/2025) — Dự án Cơ sở 2 BV Bạch Mai &amp; BV Việt Đức</h3>
+            </div>
+            <p class="vs-meta"><strong>Cơ quan ban hành:</strong> Thanh tra Chính phủ • <strong>Phần IV, Mục 2.1:</strong> Chuyển hồ sơ sang Bộ Công an hai nội dung có dấu hiệu vi phạm về đấu thầu (4 gói thầu tư vấn và gói thiết bị y tế Bạch Mai 01).</p>
+            <div class="vs-img-grid vs-img-grid--2">
+              <figure class="vs-fig" data-zoom="assets/image10.png">
+                <img src="assets/image10.png" alt="Kết luận thanh tra 528/KL-TTCP" />
+                <figcaption>Văn bản chính thức Kết luận thanh tra số 528/KL-TTCP (28/03/2025).</figcaption>
+              </figure>
+              <figure class="vs-fig" data-zoom="assets/image9.png">
+                <img src="assets/image9.png" alt="Kiểm tra cơ sở 2 BV Việt Đức" />
+                <figcaption>Kiểm tra tại cơ sở 2 Bệnh viện Việt Đức — Ảnh VGP/Đức Tuân (31/10/2025).</figcaption>
+              </figure>
+            </div>
+            <ul class="vs-links">
+              <li>Cổng thông tin Thanh tra Chính phủ: <a href="https://thanhtra.gov.vn/" target="_blank" rel="noopener">https://thanhtra.gov.vn/</a></li>
+            </ul>
+          </div>
+
+          <div class="vs-card">
+            <div class="vs-card-head">
+              <span class="vs-badge">Slide 12</span>
+              <h3>Hai quyết định, hai loại trách nhiệm: Kỷ luật Đảng &amp; Phán quyết tư pháp</h3>
+            </div>
+            <ul class="vs-bullets">
+              <li><strong>Kỷ luật Đảng (19/07/2025):</strong> Thông báo Hội nghị lần thứ 12 Ban Chấp hành Trung ương Đảng khóa XIII (Mục 5) — quyết định khai trừ ra khỏi Đảng đối với đồng chí Nguyễn Thị Kim Tiến, nguyên Ủy viên Trung ương Đảng, nguyên Bộ trưởng Bộ Y tế.</li>
+              <li><strong>Phán quyết tư pháp (07/10/2026):</strong> Tòa phúc thẩm xét giảm từ 6 năm xuống 3 năm tù do khắc phục xong 108 tỷ đồng và nộp thêm 1,1 tỷ đồng hỗ trợ đồng nghiệp khắc phục.</li>
+            </ul>
+            <div class="vs-img-grid vs-img-grid--2">
+              <figure class="vs-fig" data-zoom="assets/ev_hntw12.png">
+                <img src="assets/ev_hntw12.png" alt="Thông báo Hội nghị Trung ương 12 khóa XIII" />
+                <figcaption>Ảnh chụp trực tiếp Báo Điện tử Chính phủ (19/07/2025) — Mục 5, Thông báo HNTW 12.</figcaption>
+              </figure>
+              <figure class="vs-fig" data-zoom="assets/ev_phuctham.png">
+                <img src="assets/ev_phuctham.png" alt="Báo Nhân Dân 07/10/2026" />
+                <figcaption>Ảnh chụp trực tiếp Báo Nhân Dân (07/10/2026) — Phán quyết phúc thẩm.</figcaption>
+              </figure>
+            </div>
+            <ul class="vs-links">
+              <li>Báo Điện tử Chính phủ (19/07/2025): <a href="https://baochinhphu.vn/thong-bao-hoi-nghi-lan-thu-12-ban-chap-hanh-trung-uong-dang-khoa-xiii-102250719183837485.htm" target="_blank" rel="noopener">https://baochinhphu.vn/thong-bao-hoi-nghi-lan-thu-12-ban-chap-hanh-trung-uong-dang-khoa-xiii-102250719183837485.htm</a></li>
+              <li>Báo Nhân Dân (07/10/2026): <a href="https://nhandan.vn/cuu-bo-truong-y-te-nguyen-thi-kim-tien-duoc-giam-3-nam-tu-post993477.html" target="_blank" rel="noopener">https://nhandan.vn/cuu-bo-truong-y-te-nguyen-thi-kim-tien-duoc-giam-3-nam-tu-post993477.html</a></li>
+            </ul>
+          </div>
+
+          <div class="vs-card">
+            <div class="vs-card-head">
+              <span class="vs-badge">Slide 13 &amp; 14</span>
+              <h3>Kết quả 6 tháng đầu năm 2026 — Phiên họp thứ 30 Ban Chỉ đạo Trung ương (18/6/2026)</h3>
+            </div>
+            <ul class="vs-bullets">
+              <li><strong>Kiến nghị thu hồi qua thanh tra, kiểm toán:</strong> <code>799,4 tỷ đồng</code>.</li>
+              <li><strong>Tài sản đã thu hồi trong giai đoạn thi hành án dân sự:</strong> <code>Trên 3.996 tỷ đồng</code> <em>(lưu ý thống kê: hai số liệu thuộc những nhóm hồ sơ khác nhau)</em>.</li>
+            </ul>
+            <div class="vs-img-grid vs-img-grid--1">
+              <figure class="vs-fig" data-zoom="assets/image11.png">
+                <img src="assets/image11.png" alt="Phiên họp thứ 30 Ban Chỉ đạo Trung ương" style="max-height:240px;" />
+                <figcaption>Phiên họp thứ 30 Ban Chỉ đạo Trung ương về phòng, chống tham nhũng, lãng phí, tiêu cực (18/6/2026) — Ảnh TTXVN.</figcaption>
+              </figure>
+            </div>
+            <ul class="vs-links">
+              <li>Báo Điện tử Chính phủ: <a href="https://baochinhphu.vn/" target="_blank" rel="noopener">https://baochinhphu.vn/</a></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- PHẦN D -->
+        <section class="vs-section">
+          <h2 class="vs-sec-title">D. Tư liệu họa tiết di sản văn hóa gốc Việt Nam (Thiết kế slide)</h2>
+          <div class="vs-card">
+            <ul class="vs-links">
+              <li>Mặt Trống đồng Đông Sơn (Ngọc Lũ) — Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Tr%E1%BB%91ng_%C4%91%E1%BB%93ng_%C4%90%C3%B4ng_S%C6%A1n.svg" target="_blank" rel="noopener">File:Trống đồng Đông Sơn.svg</a></li>
+              <li>Họa tiết Chim Lạc Đông Sơn — Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:V%C3%B2ng_tr%C3%B2n_Chim_L%E1%BA%A1c.svg" target="_blank" rel="noopener">File:Vòng tròn Chim Lạc.svg</a></li>
+            </ul>
+          </div>
+        </section>
+
+        <footer class="vs-footer">
+          Nhóm 1 • Học phần Tư tưởng Hồ Chí Minh (GED104V1) • Bản tổng hợp nguồn tham khảo &amp; bằng chứng chính thức
+        </footer>
+      </article>
+    </div>
+  </div>
+
   <div id="lightbox"><img id="lightbox-img" src="" alt="Tư liệu phóng to" /></div>
 
-  <script src="app.js?v=epic6"></script>
+  <script src="app.js?v=epic8"></script>
 </body>
 </html>

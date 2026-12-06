@@ -16,6 +16,7 @@
   const overviewGrid = document.getElementById('overview-grid');
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
+  const vaultModal = document.getElementById('vault-modal');
   const curtain = document.getElementById('curtain-overlay');
   const lacFlight = document.getElementById('lac-flight');
   const timerBtn = document.getElementById('btn-timer');
@@ -238,12 +239,22 @@
   });
   lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
 
-  // 11. Export All 16 Slides to PDF (Full-Bleed 16:9)
+  // 11. Export All 16 Slides (16:9 PDF) OR Kho Tư Liệu (A4 Portrait PDF & TXT)
+  let vaultPageStyle = null;
+
+  function clearVaultPrintMode() {
+    document.documentElement.classList.remove('print-vault');
+    document.body.classList.remove('print-vault');
+    if (vaultPageStyle) {
+      vaultPageStyle.remove();
+      vaultPageStyle = null;
+    }
+  }
+
   function prepareForPrint() {
     lightbox.classList.remove('open');
     overview.classList.remove('open');
     notesDrawer.classList.remove('open');
-    // Ensure all animated KPI counters display their final verified numbers on PDF
     document.querySelectorAll('[data-count]').forEach((el) => {
       const target = parseFloat(el.dataset.count);
       const decimals = parseInt(el.dataset.decimals || '0', 10);
@@ -254,6 +265,8 @@
   }
 
   function exportAllToPDF() {
+    clearVaultPrintMode();
+    vaultModal?.classList.remove('open');
     prepareForPrint();
     if (document.fullscreenElement) {
       document.exitFullscreen?.().finally(() => setTimeout(() => window.print(), 180));
@@ -261,7 +274,82 @@
       window.print();
     }
   }
+
+  function exportVaultToPDF() {
+    prepareForPrint();
+    clearVaultPrintMode();
+    document.documentElement.classList.add('print-vault');
+    document.body.classList.add('print-vault');
+    vaultPageStyle = document.createElement('style');
+    vaultPageStyle.textContent = '@page { size: A4 portrait; margin: 14mm 15mm; }';
+    document.head.appendChild(vaultPageStyle);
+    if (document.fullscreenElement) {
+      document.exitFullscreen?.().finally(() => setTimeout(() => window.print(), 180));
+    } else {
+      window.print();
+    }
+  }
+
+  function downloadVaultTXT() {
+    const sheet = document.getElementById('vault-sheet');
+    if (!sheet) return;
+    const lines = [
+      '================================================================================',
+      'KHO TƯ LIỆU, NGUỒN THAM KHẢO & BẰNG CHỨNG GỐC — NHÓM 1 (GED104V1)',
+      'Đề tài: Phòng, chống tham nhũng, tiêu cực trong Đảng và Nhà nước hiện nay',
+      '================================================================================',
+      '',
+    ];
+    sheet.querySelectorAll('.vs-section').forEach((sec) => {
+      const title = sec.querySelector('.vs-sec-title')?.textContent?.trim();
+      if (title) {
+        lines.push('--------------------------------------------------------------------------------');
+        lines.push(title.toUpperCase());
+        lines.push('--------------------------------------------------------------------------------');
+      }
+      sec.querySelectorAll('.vs-card').forEach((card) => {
+        const badge = card.querySelector('.vs-badge')?.textContent?.trim();
+        const h3 = card.querySelector('h3')?.textContent?.trim();
+        if (h3) lines.push(badge ? `[${badge}] ${h3}` : h3);
+        const meta = card.querySelector('.vs-meta')?.textContent?.trim();
+        if (meta) lines.push('  ' + meta);
+        card.querySelectorAll('.vs-quote').forEach((q) => {
+          lines.push('  Trích dẫn: ' + q.textContent.replace(/\s+/g, ' ').trim());
+        });
+        card.querySelectorAll('.vs-bullets li').forEach((li) => {
+          lines.push('  - ' + li.textContent.replace(/\s+/g, ' ').trim());
+        });
+        card.querySelectorAll('.vs-links li').forEach((li) => {
+          const a = li.querySelector('a');
+          const txt = li.textContent.replace(/\s+/g, ' ').trim();
+          lines.push('  * ' + (a && !txt.includes(a.href) ? `${txt} (${a.href})` : txt));
+        });
+        lines.push('');
+      });
+    });
+    const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Kho-Tu-Lieu-Bang-Chung-Nhom-1-GED104V1.txt';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
   window.addEventListener('beforeprint', prepareForPrint);
+  window.addEventListener('afterprint', clearVaultPrintMode);
+
+  // Support opening directly in print-vault mode via ?print=vault
+  if (new URLSearchParams(window.location.search).get('print') === 'vault') {
+    vaultModal?.classList.add('open');
+    document.documentElement.classList.add('print-vault');
+    document.body.classList.add('print-vault');
+    vaultPageStyle = document.createElement('style');
+    vaultPageStyle.textContent = '@page { size: A4 portrait; margin: 14mm 15mm; }';
+    document.head.appendChild(vaultPageStyle);
+  }
 
   // 12. Controls, Keyboard & Touch Swipe
   document.getElementById('btn-prev').addEventListener('click', () => goTo(current - 1));
@@ -269,6 +357,10 @@
   document.getElementById('btn-notes').addEventListener('click', () => notesDrawer.classList.toggle('open'));
   document.getElementById('btn-grid').addEventListener('click', () => overview.classList.toggle('open'));
   document.getElementById('btn-close-grid').addEventListener('click', () => overview.classList.remove('open'));
+  document.getElementById('btn-vault')?.addEventListener('click', () => vaultModal?.classList.toggle('open'));
+  document.getElementById('btn-close-vault')?.addEventListener('click', () => vaultModal?.classList.remove('open'));
+  document.getElementById('btn-vault-pdf')?.addEventListener('click', exportVaultToPDF);
+  document.getElementById('btn-vault-txt')?.addEventListener('click', downloadVaultTXT);
   document.getElementById('btn-fs').addEventListener('click', () => {
     if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
     else document.exitFullscreen?.();
@@ -277,12 +369,16 @@
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      lightbox.classList.remove('open');
+      if (lightbox.classList.contains('open')) {
+        lightbox.classList.remove('open');
+        return;
+      }
       overview.classList.remove('open');
       notesDrawer.classList.remove('open');
+      vaultModal?.classList.remove('open');
       return;
     }
-    if (lightbox.classList.contains('open') || overview.classList.contains('open')) return;
+    if (lightbox.classList.contains('open') || overview.classList.contains('open') || vaultModal?.classList.contains('open')) return;
     if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)) {
       e.preventDefault();
       goTo(current + 1);
@@ -297,6 +393,8 @@
       notesDrawer.classList.toggle('open');
     } else if (e.key.toLowerCase() === 'g') {
       overview.classList.toggle('open');
+    } else if (e.key.toLowerCase() === 'k') {
+      vaultModal?.classList.toggle('open');
     } else if (e.key.toLowerCase() === 'f') {
       if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
       else document.exitFullscreen?.();

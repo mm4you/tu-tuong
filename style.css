@@ -2136,7 +2136,204 @@ html, body {
 }
 
 /* ============================================================================
-   PRINT / EXPORT ALL 16 SLIDES TO FULL-BLEED 16:9 PDF
+   KHO TƯ LIỆU & BẰNG CHỨNG MODAL (VAULT)
+   ============================================================================ */
+#vault-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 2, 4, 0.94);
+  backdrop-filter: blur(12px);
+  z-index: 99;
+  display: none;
+  flex-direction: column;
+}
+#vault-modal.open {
+  display: flex;
+}
+.vault-topbar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 28px;
+  background: linear-gradient(90deg, #4b0408 0%, #860d13 50%, #4b0408 100%);
+  border-bottom: 2.5px solid var(--gold);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+.vault-topbar__title {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--gold-light);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+.vault-topbar__title img { width: 22px; height: 22px; }
+.vault-topbar__actions { display: flex; align-items: center; gap: 10px; }
+
+.vault-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 28px 20px 54px;
+}
+#vault-sheet {
+  max-width: 960px;
+  margin: 0 auto;
+  background: #fffdf8;
+  color: var(--ink);
+  border: 1.5px solid var(--gold);
+  border-top: 6px solid var(--crimson);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+  padding: 36px 44px 40px;
+  user-select: text;
+}
+.vs-header {
+  text-align: center;
+  padding-bottom: 20px;
+  margin-bottom: 26px;
+  border-bottom: 2px solid var(--gold);
+}
+.vs-kicker {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  color: var(--gold-dark);
+  margin-bottom: 8px;
+}
+.vs-title {
+  font-family: var(--font-serif);
+  font-size: 29px;
+  color: var(--crimson);
+  margin-bottom: 10px;
+}
+.vs-sub {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.vs-section { margin-bottom: 26px; }
+.vs-sec-title {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  color: var(--gold-light);
+  background: linear-gradient(90deg, var(--crimson-deep), var(--crimson-bright));
+  padding: 9px 16px;
+  border-left: 5px solid var(--gold);
+  margin-bottom: 14px;
+}
+.vs-card {
+  background: #faf5ea;
+  border: 1px solid rgba(196, 152, 62, 0.55);
+  border-left: 4px solid var(--crimson);
+  padding: 15px 18px;
+  margin-bottom: 13px;
+}
+.vs-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.vs-card-head h3 {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  color: var(--crimson);
+}
+.vs-badge {
+  display: inline-block;
+  background: var(--crimson);
+  color: var(--gold-light);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 3px;
+  letter-spacing: 0.5px;
+}
+.vs-meta {
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: var(--ink);
+  margin-bottom: 9px;
+}
+.vs-quote {
+  background: #ffffff;
+  border: 1px solid rgba(212, 163, 55, 0.5);
+  border-left: 3.5px solid var(--gold);
+  padding: 10px 14px;
+  margin: 8px 0 10px;
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: #241a16;
+}
+.vs-bullets {
+  margin: 6px 0 10px 18px;
+  font-size: 13.5px;
+  line-height: 1.62;
+}
+.vs-bullets li { margin-bottom: 4px; }
+.vs-bullets code {
+  background: rgba(136, 13, 19, 0.09);
+  color: var(--crimson);
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-weight: 700;
+  font-family: var(--font-sans);
+}
+.vs-img-grid {
+  display: grid;
+  gap: 12px;
+  margin: 10px 0 12px;
+}
+.vs-img-grid--1 { grid-template-columns: 1fr; }
+.vs-img-grid--2 { grid-template-columns: 1fr 1fr; }
+.vs-fig {
+  background: #ffffff;
+  border: 1px solid rgba(196, 152, 62, 0.55);
+  padding: 8px;
+  text-align: center;
+  cursor: zoom-in;
+}
+.vs-fig img {
+  max-width: 100%;
+  max-height: 290px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 6px;
+}
+.vs-fig figcaption {
+  font-size: 11.8px;
+  color: var(--muted);
+  font-style: italic;
+}
+.vs-links {
+  list-style: none;
+  margin-top: 6px;
+  font-size: 12.6px;
+  line-height: 1.65;
+}
+.vs-links li { word-break: break-all; }
+.vs-links a {
+  color: var(--crimson);
+  text-decoration: underline;
+  font-weight: 600;
+}
+.vs-footer {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1.5px solid var(--gold-line);
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ============================================================================
+   PRINT / EXPORT ALL 16 SLIDES (16:9) OR KHO TƯ LIỆU (A4 PORTRAIT) TO PDF
    ============================================================================ */
 @page {
   size: 1280px 720px;
@@ -2188,7 +2385,8 @@ html, body {
   #lightbox,
   #curtain-overlay,
   #lac-flight,
-  #gold-dust {
+  #gold-dust,
+  #vault-modal {
     display: none !important;
   }
 
@@ -2231,5 +2429,48 @@ html, body {
     color: #f6d97e !important;
     -webkit-text-fill-color: #f6d97e !important;
     background: none !important;
+  }
+
+  /* === MODE 2: PRINT ONLY KHO TƯ LIỆU & BẰNG CHỨNG (A4 PORTRAIT) === */
+  html.print-vault,
+  body.print-vault {
+    width: auto !important;
+    background: #ffffff !important;
+  }
+  body.print-vault #viewport {
+    display: none !important;
+  }
+  body.print-vault #vault-modal {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+  }
+  body.print-vault .vault-topbar {
+    display: none !important;
+  }
+  body.print-vault .vault-scroll {
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+  body.print-vault #vault-sheet {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+  body.print-vault .vs-card {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  body.print-vault .vs-sec-title {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+  body.print-vault .vs-fig img {
+    max-height: 230px !important;
   }
 }
