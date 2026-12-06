@@ -2045,35 +2045,6 @@ body.modal-open #viewport {
   font-weight: 700;
   opacity: 0.85;
 }
-.qr-steps {
-  margin-top: 26px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.qr-step {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 8px 14px;
-  background: rgba(46, 3, 6, 0.72);
-  border: 1px solid rgba(242, 204, 114, 0.45);
-  color: var(--ivory);
-  font-size: 13.5px;
-  font-weight: 600;
-}
-.qr-step span {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  background: linear-gradient(135deg, #fce596, #c69128);
-  color: var(--crimson-velvet);
-  font-family: var(--font-serif);
-  font-size: 12px;
-  font-weight: 700;
-}
 .qr-right {
   display: flex;
   align-items: center;
