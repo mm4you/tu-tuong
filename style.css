@@ -261,16 +261,120 @@ html, body {
   z-index: 2;
 }
 
-/* Vector Dong Son Bronze Drum Watermark */
-.drum-watermark {
+/* Authentic Dong Son Ngoc Lu Bronze Drum, Lac Birds & Ba Dinh Engravings */
+.drum-img {
   position: absolute;
   pointer-events: none;
-  opacity: 0.16;
-  animation: slowSpin 160s linear infinite;
+  opacity: 0.20;
+  animation: slowSpin 180s linear infinite;
   z-index: 2;
 }
-.slide--light .drum-watermark {
+.slide--light .drum-img {
+  opacity: 0.11;
+}
+.lac-img {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.26;
+  z-index: 2;
+  transition: transform 1.2s var(--ease-out-expo), opacity 1s ease;
+}
+.slide--light .lac-img {
+  opacity: 0.15;
+}
+.badinh-img {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  opacity: 0.18;
+  z-index: 2;
+  mask-image: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.45) 60%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.45) 60%, transparent 100%);
+}
+.slide--light .badinh-img {
+  bottom: 44px;
   opacity: 0.085;
+}
+
+/* Documentary Primary Evidence Clipping & Highlight Marker */
+.ev-clip {
+  background: #fffef9;
+  border: 1px solid var(--gold);
+  box-shadow: 0 12px 30px rgba(72, 20, 12, 0.10);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.ev-clip__bar {
+  background: linear-gradient(90deg, var(--crimson-deep), var(--crimson-bright));
+  color: var(--gold-light);
+  padding: 9px 18px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ev-clip__paper {
+  flex: 1;
+  padding: 18px 22px;
+  background:
+    repeating-linear-gradient(180deg, transparent 0px, transparent 27px, rgba(196, 152, 62, 0.07) 28px),
+    #fffdf7;
+  font-family: var(--font-serif);
+  color: #1f1714;
+}
+.ev-clip__masthead {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--crimson);
+  border-bottom: 1.5px double var(--gold);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.ev-clip__headline {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+  line-height: 1.32;
+}
+.ev-clip__excerpt {
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: #2b211c;
+}
+.ev-hl {
+  background: linear-gradient(120deg, rgba(252, 224, 118, 0.62) 0%, rgba(250, 210, 86, 0.72) 100%);
+  color: #3a0407;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-bottom: 2px solid var(--crimson);
+  border-radius: 2px;
+}
+.ev-clip__foot {
+  padding: 9px 18px;
+  background: rgba(240, 228, 205, 0.55);
+  border-top: 1px solid var(--gold-line);
+  font-size: 11.5px;
+  font-style: italic;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 @keyframes slowSpin {
   from { transform: rotate(0deg); }

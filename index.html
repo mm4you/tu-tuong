@@ -12,7 +12,7 @@
 <body>
   <div id="viewport">
     <main id="deck" class="is-dark" aria-live="polite">
-      <!-- Ambient Golden Hall Particles (Dark Ceremonial Slides) -->
+      <!-- Ambient Golden Hall Particles -->
       <canvas id="gold-dust" width="1280" height="720"></canvas>
 
       <!-- Velvet Curtain Transition Overlay (Slide 1 -> Slide 2) -->
@@ -22,14 +22,15 @@
       </div>
 
       <!-- ===================================================================
-           SLIDE 1: BÌA (SOVEREIGN CRIMSON VELVET & SUNBURST HERO)
+           SLIDE 1: BÌA (TRỐNG ĐỒNG NGỌC LŨ + CHIM LẠC + LĂNG BÁC)
            =================================================================== -->
       <section class="slide slide--dark active" data-title="Trang bìa — Phòng, chống tham nhũng, tiêu cực" data-note="Chào thầy và các bạn. Nhóm 1 xin trình bày chuyên đề: Vận dụng tư tưởng Hồ Chí Minh về Đảng Cộng sản Việt Nam vào đấu tranh, phòng chống tham nhũng, tiêu cực trong Đảng và Nhà nước hiện nay.">
         <div class="hero-frame"></div>
         <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
-        <div class="sunburst-halo" style="left:-15px;top:90px;"></div>
-        <svg class="drum-watermark" style="width:680px;height:680px;left:-120px;top:20px;" viewBox="0 0 400 400" data-drum></svg>
-        <svg class="drum-watermark" style="width:420px;height:420px;right:-140px;top:-140px;" viewBox="0 0 400 400" data-drum></svg>
+        <div class="sunburst-halo" style="left:-20px;top:85px;"></div>
+        <img class="drum-img" src="assets/drum_dark.png" alt="" style="width:640px;height:640px;left:-100px;top:40px;" />
+        <img class="lac-img" src="assets/lac_dark.png" alt="" style="width:430px;right:24px;top:64px;opacity:0.24;" />
+        <img class="badinh-img" src="assets/badinh_dark.png" alt="" style="opacity:0.20;" />
 
         <div class="hero-top-meta">
           <div class="top-bar__left anim-left d1">
@@ -64,7 +65,8 @@
            SLIDE 2: THÀNH VIÊN NHÓM 1
            =================================================================== -->
       <section class="slide slide--light" data-title="Thành viên Nhóm 1" data-note="Giới thiệu 8 thành viên Nhóm 1 thực hiện chuyên đề học phần Tư tưởng Hồ Chí Minh (GED104V1).">
-        <svg class="drum-watermark" style="width:460px;height:460px;right:-140px;bottom:-140px;" viewBox="0 0 400 400" data-drum></svg>
+        <img class="drum-img" src="assets/drum_light.png" alt="" style="width:450px;height:450px;right:-145px;bottom:-145px;" />
+        <img class="lac-img" src="assets/lac_light.png" alt="" style="width:270px;right:40px;top:72px;" />
         <header class="top-bar">
           <div class="top-bar__left"><img class="top-bar__star" src="assets/gold_star.png" alt="" /><span class="top-bar__kicker">Tư tưởng Hồ Chí Minh &nbsp;/&nbsp; GED104V1</span></div>
           <img class="top-bar__logo" src="assets/nhom1_logo.png" alt="Nhóm 1" />
@@ -98,10 +100,10 @@
       </section>
 
       <!-- ===================================================================
-           SLIDE 3: MỞ ĐẦU — 17 THÁNG 10 NĂM 1945
+           SLIDE 3: MỞ ĐẦU — BẰNG CHỨNG THƯ 17/10/1945 (BÁO CỨU QUỐC)
            =================================================================== -->
-      <section class="slide slide--light" data-title="Mở đầu — Lá thư gửi người vừa nắm quyền (17/10/1945)" data-note="Mở đầu: Ngày 17/10/1945, báo Cứu quốc đăng lá thư Bác Hồ gửi UBND các kỳ, tỉnh, huyện và làng, chỉ ra 6 lỗi cần sửa (Phần C: Tư túng, chia rẽ, kiêu ngạo...), trong đó có chuyện người nhà cán bộ dùng xe công. Người dân thấy trước cả cơ quan quản lý, nhưng nếu họ lên tiếng thì ai lắng nghe và ai có trách nhiệm sửa?">
-        <svg class="drum-watermark" style="width:440px;height:440px;right:-140px;bottom:-140px;" viewBox="0 0 400 400" data-drum></svg>
+      <section class="slide slide--light" data-title="Mở đầu — Lá thư gửi người vừa nắm quyền (17/10/1945)" data-note="Mở đầu: Ngày 17/10/1945, báo Cứu quốc đăng lá thư Bác Hồ gửi UBND các kỳ, tỉnh, huyện và làng, chỉ ra 6 lầm lỗi chính (Phần C: Tư túng, chia rẽ, kiêu ngạo...), trong đó có chuyện người nhà cán bộ dùng xe công. Người dân thấy trước cả cơ quan quản lý, nhưng nếu họ lên tiếng thì ai lắng nghe và ai có trách nhiệm sửa?">
+        <img class="drum-img" src="assets/drum_light.png" alt="" style="width:420px;height:420px;right:-140px;bottom:-140px;" />
         <header class="top-bar">
           <div class="top-bar__left"><img class="top-bar__star" src="assets/gold_star.png" alt="" /><span class="top-bar__kicker">Mở đầu &nbsp;/&nbsp; 17 tháng 10 năm 1945</span></div>
           <img class="top-bar__logo" src="assets/nhom1_logo.png" alt="Nhóm 1" />
@@ -115,27 +117,29 @@
               <div class="quote-big">Mong các bạn<br />tiến bộ.”</div>
               <div class="quote-bar"></div>
               <div class="quote-question">
-                <strong>Phần C — 6 lầm lỗi chính (Tư túng, chia rẽ, kiêu ngạo...):</strong> Hồ Chí Minh chỉ ra chuyện người nhà cán bộ dùng xe công. Ai được hưởng chuyến xe ấy, và ai phải chịu phí tổn?
+                <strong>Phần C — 6 lầm lỗi chính:</strong> Chỉ rõ bệnh <mark class="ev-hl">“Tư túng”</mark> và chuyện <mark class="ev-hl">người nhà cán bộ dùng xe công</mark>. Ai được hưởng chuyến xe ấy, và ai phải chịu phí tổn?
               </div>
             </div>
             <div class="archive-panel anim-right d4">
-              <div class="archive-hdr">Tư liệu lịch sử &nbsp;•&nbsp; Báo Cứu quốc số 69 (17/10/1945)</div>
+              <div class="archive-hdr">Bản chụp tư liệu gốc &nbsp;•&nbsp; Báo Cứu quốc số 69 (17/10/1945)</div>
               <div class="archive-body">
                 <div class="doc-mat" data-zoom="assets/image6.png"><img src="assets/image6.png" alt="Thư gửi Ủy ban nhân dân các kỳ, tỉnh, huyện và làng" /></div>
                 <div class="doc-mat" data-zoom="assets/image7.png"><img src="assets/image7.png" alt="Mong các bạn tiến bộ - Hồ Chí Minh" /></div>
-                <div class="archive-cap">Trích phần mở đầu và lời kết bức thư (17/10/1945)</div>
+                <div class="archive-cap">Hồ Chí Minh Toàn tập, tập 4, tr. 64–66 (Báo Cứu quốc, số 69)</div>
               </div>
             </div>
           </div>
         </div>
-        <footer class="slide-footer"><span class="footer-cite"><span>Hồ Chí Minh Toàn tập, tập 4, Phần C, tr. 64–66. Báo Cứu quốc, số 69 (17/10/1945). [2]</span><a class="src-link" href="https://tulieuvankien.dangcongsan.vn/" target="_blank" rel="noopener">tulieuvankien.dangcongsan.vn ↗</a><a class="src-link" href="https://hochiminh.vn/" target="_blank" rel="noopener">hochiminh.vn ↗</a></span><span class="footer-num">03</span></footer>
+        <footer class="slide-footer"><span class="footer-cite"><span>Hồ Chí Minh (1945), Báo Cứu quốc số 69 — Toàn tập, tập 4, tr. 64–66</span><a class="src-link" href="https://tulieuvankien.dangcongsan.vn/" target="_blank" rel="noopener">tulieuvankien.dangcongsan.vn ↗</a><a class="src-link" href="https://hochiminh.vn/" target="_blank" rel="noopener">hochiminh.vn ↗</a></span><span class="footer-num">03</span></footer>
       </section>
 
       <!-- ===================================================================
-           SLIDE 4: I. TƯ TƯỞNG HỒ CHÍ MINH VỀ ĐẢNG
+           SLIDE 4: I. TƯ TƯỞNG HỒ CHÍ MINH VỀ ĐẢNG (KHÔNG NHẮC GIÁO TRÌNH)
            =================================================================== -->
-      <section class="slide slide--light" data-title="I. Tư tưởng Hồ Chí Minh về Đảng" data-note="Phần I: Đảng lãnh đạo Nhà nước bằng đường lối và công tác cán bộ. Trong Đường cách mệnh (1927), Bác dùng hình ảnh người cầm lái. 'Đảng ta là đạo đức, là văn minh' — uy tín lãnh đạo gắn với khả năng phát hiện và sửa chữa những việc trái mục đích vì dân.">
-        <svg class="drum-watermark" style="width:460px;height:460px;right:-150px;bottom:-150px;" viewBox="0 0 400 400" data-drum></svg>
+      <section class="slide slide--light" data-title="I. Tư tưởng Hồ Chí Minh về Đảng" data-note="Đảng lãnh đạo Nhà nước bằng đường lối và công tác cán bộ. Trong Đường cách mệnh (1927), Hồ Chí Minh dùng hình ảnh người cầm lái để giải thích vai trò định hướng. 'Đảng ta là đạo đức, là văn minh' — uy tín lãnh đạo gắn liền với khả năng phát hiện và sửa chữa việc trái mục đích vì dân.">
+        <img class="drum-img" src="assets/drum_light.png" alt="" style="width:450px;height:450px;right:-150px;bottom:-150px;" />
+        <img class="lac-img" src="assets/lac_light.png" alt="" style="width:270px;right:40px;top:72px;" />
+        <img class="badinh-img" src="assets/badinh_light.png" alt="" />
         <header class="top-bar">
           <div class="top-bar__left"><img class="top-bar__star" src="assets/gold_star.png" alt="" /><span class="top-bar__kicker">I. Tư tưởng Hồ Chí Minh về Đảng</span></div>
           <img class="top-bar__logo" src="assets/nhom1_logo.png" alt="Nhóm 1" />
@@ -147,34 +151,34 @@
             <div class="ribbon-row anim-left d3">
               <div class="ribbon-label">
                 <div class="ribbon-icon-box"><svg class="gold-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div>
-                <div class="ribbon-meta"><span class="ribbon-sub">Trụ cột I</span><span class="ribbon-heading">Vai trò lãnh đạo</span></div>
+                <div class="ribbon-meta"><span class="ribbon-sub">Người cầm lái</span><span class="ribbon-heading">Vai trò lãnh đạo</span></div>
               </div>
               <div class="ribbon-text">Đảng xác định đường lối, tổ chức lực lượng và kiểm tra cách cán bộ đưa đường lối vào đời sống.</div>
             </div>
             <div class="ribbon-row anim-left d4">
               <div class="ribbon-label">
                 <div class="ribbon-icon-box"><svg class="gold-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
-                <div class="ribbon-meta"><span class="ribbon-sub">Trụ cột II</span><span class="ribbon-heading">Bản chất của Đảng</span></div>
+                <div class="ribbon-meta"><span class="ribbon-sub">Giai cấp &amp; Dân tộc</span><span class="ribbon-heading">Bản chất của Đảng</span></div>
               </div>
               <div class="ribbon-text">Đảng mang bản chất giai cấp công nhân. Sự ra đời của Đảng ở Việt Nam còn gắn với phong trào yêu nước.</div>
             </div>
             <div class="ribbon-row anim-left d5">
               <div class="ribbon-label">
                 <div class="ribbon-icon-box"><svg class="gold-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-                <div class="ribbon-meta"><span class="ribbon-sub">Trụ cột III</span><span class="ribbon-heading">Mục đích cầm quyền</span></div>
+                <div class="ribbon-meta"><span class="ribbon-sub">Vì Nhân dân</span><span class="ribbon-heading">Mục đích cầm quyền</span></div>
               </div>
               <div class="ribbon-text">Độc lập dân tộc, chủ nghĩa xã hội và đời sống của nhân dân định hướng cách dùng quyền lực.</div>
             </div>
           </div>
         </div>
-        <footer class="slide-footer"><span class="footer-cite"><span>Hồ Chí Minh (1927), Đường cách mệnh &nbsp;•&nbsp; Giáo trình Tư tưởng HCM (2021), ch. 4, tr. 124–130, 164–165. [1]</span><a class="src-link" href="https://nxbctqg.org.vn/" target="_blank" rel="noopener">nxbctqg.org.vn ↗</a></span><span class="footer-num">04</span></footer>
+        <footer class="slide-footer"><span class="footer-cite"><span>Hồ Chí Minh (1927), Đường cách mệnh — “Đảng ta là đạo đức, là văn minh”</span><a class="src-link" href="https://tulieuvankien.dangcongsan.vn/" target="_blank" rel="noopener">tulieuvankien.dangcongsan.vn ↗</a></span><span class="footer-num">04</span></footer>
       </section>
 
       <!-- ===================================================================
-           SLIDE 5: I. XÂY DỰNG, CHỈNH ĐỐN ĐẢNG (TEXTBOOK)
+           SLIDE 5: I. XÂY DỰNG, CHỈNH ĐỐN ĐẢNG — DẪN CHỨNG BÁO NHÂN DÂN 03/02/1969
            =================================================================== -->
-      <section class="slide slide--light" data-title="I. Đảng trong sạch bắt đầu từ việc dùng quyền" data-note="Đạo đức cách mạng lấy lợi ích của dân, của nước làm căn cứ cho lựa chọn. Chủ nghĩa cá nhân xuất hiện khi lợi ích, địa vị hoặc quan hệ gia đình chi phối quyết định chung (bài viết 03/02/1969, Giáo trình tr. 140).">
-        <svg class="drum-watermark" style="width:460px;height:460px;right:-150px;bottom:-150px;" viewBox="0 0 400 400" data-drum></svg>
+      <section class="slide slide--light" data-title="I. Đảng trong sạch bắt đầu từ việc dùng quyền" data-note="Bỏ hoàn toàn ảnh bìa giáo trình, dẫn thẳng bài báo gốc 'Nâng cao đạo đức cách mạng, quét sạch chủ nghĩa cá nhân' (Báo Nhân Dân số 5409 ngày 03/02/1969) của Chủ tịch Hồ Chí Minh với đoạn highlight trọng tâm.">
+        <img class="drum-img" src="assets/drum_light.png" alt="" style="width:450px;height:450px;right:-150px;bottom:-150px;" />
         <header class="top-bar">
           <div class="top-bar__left"><img class="top-bar__star" src="assets/gold_star.png" alt="" /><span class="top-bar__kicker">I. Xây dựng, chỉnh đốn Đảng</span></div>
           <img class="top-bar__logo" src="assets/nhom1_logo.png" alt="Nhóm 1" />
@@ -182,11 +186,24 @@
         <div class="slide-body">
           <h2 class="slide-title anim-up d1">Đảng trong sạch bắt đầu từ việc dùng quyền</h2>
           <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__diamond"></div><div class="title-rule__gold"></div></div>
-          <div class="book-grid">
-            <div class="book-pedestal anim-zoom d3">
-              <div class="book-frame" data-zoom="assets/image8.png"><img src="assets/image8.png" alt="Giáo trình Tư tưởng Hồ Chí Minh 2021" /></div>
-              <div class="book-cap">Giáo trình học phần, bản in 2021.</div>
+          <div class="split-2" style="grid-template-columns: 1.02fr 1fr;">
+            <!-- Primary Evidence Press Clipping (Báo Nhân Dân 03/02/1969) -->
+            <div class="ev-clip anim-left d3">
+              <div class="ev-clip__bar"><span>Dẫn chứng tư liệu gốc</span><span>03/02/1969</span></div>
+              <div class="ev-clip__paper">
+                <div class="ev-clip__masthead"><span>BÁO NHÂN DÂN — SỐ 5409</span><span>HỒ CHÍ MINH</span></div>
+                <div class="ev-clip__headline">“Nâng cao đạo đức cách mạng, quét sạch chủ nghĩa cá nhân”</div>
+                <p class="ev-clip__excerpt">
+                  “Đảng viên và cán bộ ta phải thực sự thấm nhuần đạo đức cách mạng, thật sự <mark class="ev-hl">cần, kiệm, liêm, chính, chí công vô tư</mark>. Phải giữ gìn Đảng ta thật trong sạch, phải xứng đáng là người lãnh đạo, là người đầy tớ thật trung thành của nhân dân... Kiên quyết <mark class="ev-hl">quét sạch chủ nghĩa cá nhân</mark> — vì lợi ích riêng mà làm hại lợi ích chung.”
+                </p>
+              </div>
+              <div class="ev-clip__foot">
+                <span>Báo Nhân Dân, số 5409, ngày 03/02/1969</span>
+                <a class="src-link" href="https://nhandan.vn/" target="_blank" rel="noopener">nhandan.vn ↗</a>
+              </div>
             </div>
+
+            <!-- 2 Analytical Pillars -->
             <div class="exec-stack">
               <div class="exec-card anim-right d4">
                 <div class="exec-card__top"><span class="num-badge">01</span><h3 class="exec-card__head">Đạo đức cách mạng</h3></div>
@@ -199,14 +216,15 @@
             </div>
           </div>
         </div>
-        <footer class="slide-footer"><span class="footer-cite">Giáo trình, tr. 126–130, 138–140. [1] &nbsp;•&nbsp; Hồ Chí Minh, bài viết ngày 03/02/1969. [3]</span><span class="footer-num">05</span></footer>
+        <footer class="slide-footer"><span class="footer-cite"><span>Hồ Chí Minh (03/02/1969), Báo Nhân Dân số 5409</span><a class="src-link" href="https://nhandan.vn/" target="_blank" rel="noopener">nhandan.vn ↗</a></span><span class="footer-num">05</span></footer>
       </section>
 
       <!-- ===================================================================
            SLIDE 6: SAU BUỔI PHÊ BÌNH, AI THEO VIỆC SỬA SAI?
            =================================================================== -->
       <section class="slide slide--light" data-title="I. Sau buổi phê bình, ai theo việc sửa sai?" data-note="Tự phê bình bắt đầu khi mỗi người nói rõ mình sai ở đâu; phê bình giúp đồng chí thấy hậu quả và cùng sửa. Người đứng đầu nêu gương bằng việc giải trình phần trách nhiệm và theo dõi kết quả khắc phục.">
-        <svg class="drum-watermark" style="width:460px;height:460px;right:-150px;bottom:-150px;" viewBox="0 0 400 400" data-drum></svg>
+        <img class="drum-img" src="assets/drum_light.png" alt="" style="width:450px;height:450px;right:-150px;bottom:-150px;" />
+        <img class="lac-img" src="assets/lac_light.png" alt="" style="width:270px;right:40px;top:72px;" />
         <header class="top-bar">
           <div class="top-bar__left"><img class="top-bar__star" src="assets/gold_star.png" alt="" /><span class="top-bar__kicker">I. Xây dựng, chỉnh đốn Đảng</span></div>
           <img class="top-bar__logo" src="assets/nhom1_logo.png" alt="Nhóm 1" />
@@ -241,14 +259,15 @@
             </div>
           </div>
         </div>
-        <footer class="slide-footer"><span class="footer-cite">Giáo trình, chương 4, tr. 130–140, 163–165. [1]</span><span class="footer-num">06</span></footer>
+        <footer class="slide-footer"><span class="footer-cite">Nguyên tắc tự phê bình, phê bình và trách nhiệm nêu gương trong xây dựng, chỉnh đốn Đảng</span><span class="footer-num">06</span></footer>
       </section>
 
       <!-- ===================================================================
            SLIDE 7: II. NHẬN DIỆN SAI PHẠM (INTERACTIVE TAM GIÁC)
            =================================================================== -->
-      <section class="slide slide--dark" data-title="II. Nhận diện sai phạm — Tam giác Quan liêu, Lãng phí, Tham ô" data-note="Phân biệt tham ô/tham nhũng (Điều 3 Luật 36/2018/QH14), lãng phí và quan liêu. Rê chuột hoặc nhấn vào từng đỉnh tam giác để minh họa mối quan hệ nuôi dưỡng lẫn nhau.">
-        <svg class="drum-watermark" style="width:520px;height:520px;right:-160px;top:-120px;" viewBox="0 0 400 400" data-drum></svg>
+      <section class="slide slide--dark" data-title="II. Nhận diện sai phạm — Tam giác Quan liêu, Lãng phí, Tham ô" data-note="Phân biệt tham ô/tham nhũng (Điều 3 Luật 36/2018/QH14), lãng phí và quan liêu. Di chuột vào từng đỉnh tam giác để minh họa cơ chế nuôi dưỡng lẫn nhau.">
+        <img class="drum-img" src="assets/drum_dark.png" alt="" style="width:520px;height:520px;right:-160px;top:-120px;" />
+        <img class="lac-img" src="assets/lac_dark.png" alt="" style="width:300px;left:22px;bottom:52px;opacity:0.16;" />
         <header class="top-bar">
           <div class="top-bar__left"><img class="top-bar__star" src="assets/gold_star.png" alt="" /><span class="top-bar__kicker">II. Nhận diện sai phạm</span></div>
           <img class="top-bar__logo" src="assets/nhom1_logo.png" alt="Nhóm 1" />
@@ -288,7 +307,7 @@
             <div class="tri-cards">
               <div class="tri-row anim-right d3" data-tri="thamo">
                 <div class="tri-row__title">01 • Tham ô</div>
-                <div class="tri-row__body">Lấy của công dùng vào việc tư. Luật 36/2018/QH14 (Điều 3) xác định tham nhũng rộng hơn, gắn với việc lợi dụng chức vụ, quyền hạn vì vụ lợi.</div>
+                <div class="tri-row__body">Lấy của công dùng vào việc tư. <strong>Luật 36/2018/QH14 (Điều 3)</strong> xác định tham nhũng rộng hơn, gắn với việc lợi dụng chức vụ, quyền hạn vì vụ lợi.</div>
               </div>
               <div class="tri-row anim-right d4" data-tri="langphi">
                 <div class="tri-row__title">02 • Lãng phí</div>
@@ -301,14 +320,14 @@
             </div>
           </div>
         </div>
-        <footer class="slide-footer"><span class="footer-cite"><span>Giáo trình, tr. 157–164 [1] • Bài 03/02/1969 [3] • Luật 36/2018/QH14, Điều 3 [4]</span><a class="src-link" href="https://nhandan.vn/" target="_blank" rel="noopener">nhandan.vn ↗</a><a class="src-link" href="https://vbpl.vn/" target="_blank" rel="noopener">vbpl.vn ↗</a></span><span class="footer-num">07</span></footer>
+        <footer class="slide-footer"><span class="footer-cite"><span>Hồ Chí Minh (03/02/1969), Báo Nhân Dân số 5409 • Luật Phòng, chống tham nhũng 36/2018/QH14, Điều 3</span><a class="src-link" href="https://nhandan.vn/" target="_blank" rel="noopener">nhandan.vn ↗</a><a class="src-link" href="https://vbpl.vn/" target="_blank" rel="noopener">vbpl.vn ↗</a></span><span class="footer-num">07</span></footer>
       </section>
 
       <!-- ===================================================================
-           SLIDE 8: III. QUÁ TRÌNH VẬN DỤNG (DARK CEREMONIAL TIMELINE)
+           SLIDE 8: III. QUÁ TRÌNH VẬN DỤNG (TIMELINE 2018–2026)
            =================================================================== -->
-      <section class="slide slide--dark" data-title="III. Quá trình vận dụng (2018–2026)" data-note="Phần III: Tiến trình thể chế hóa từ Luật PCTN 2018 (VBHN 164/2026/VBHN-LQ-VPQH), Kết luận 21-KL/TW (2021), Quy định 189-QĐ/TW (2024) & Nghị quyết 193/NQ-CP (2025) đến Nghị quyết 04-NQ/TW khóa XIV (2026).">
-        <svg class="drum-watermark" style="width:520px;height:520px;right:-160px;top:-120px;" viewBox="0 0 400 400" data-drum></svg>
+      <section class="slide slide--dark" data-title="III. Quá trình vận dụng (2018–2026)" data-note="Tiến trình thể chế hóa từ Luật PCTN 2018 (VBHN 164/2026/VBHN-LQ-VPQH), Kết luận 21-KL/TW (2021), Quy định 189-QĐ/TW (2024) & Nghị quyết 193/NQ-CP (2025) đến Nghị quyết 04-NQ/TW khóa XIV (2026).">
+        <img class="drum-img" src="assets/drum_dark.png" alt="" style="width:520px;height:520px;right:-160px;top:-120px;" />
         <header class="top-bar">
           <div class="top-bar__left"><img class="top-bar__star" src="assets/gold_star.png" alt="" /><span class="top-bar__kicker">III. Quá trình vận dụng</span></div>
           <img class="top-bar__logo" src="assets/nhom1_logo.png" alt="Nhóm 1" />
@@ -322,34 +341,34 @@
               <div class="tl-item anim-up d3">
                 <div class="tl-year">2018</div>
                 <div class="tl-stem"></div>
-                <div class="tl-card"><div class="tl-org">Quốc hội</div><p class="tl-desc">Luật Phòng, chống tham nhũng đặt ra trách nhiệm giải trình và kiểm soát xung đột lợi ích.</p></div>
+                <div class="tl-card"><div class="tl-org">Quốc hội</div><p class="tl-desc"><strong>Luật 36/2018/QH14</strong> (VBHN 164/2026) đặt ra trách nhiệm giải trình (Đ.15) và kiểm soát xung đột lợi ích (Đ.23).</p></div>
               </div>
               <div class="tl-item anim-up d4">
                 <div class="tl-year">2021</div>
                 <div class="tl-stem"></div>
-                <div class="tl-card"><div class="tl-org">Trung ương Đảng</div><p class="tl-desc">Kết luận 21 gắn ngăn chặn suy thoái với xây dựng, chỉnh đốn Đảng và hệ thống chính trị.</p></div>
+                <div class="tl-card"><div class="tl-org">Trung ương Đảng</div><p class="tl-desc"><strong>Kết luận 21-KL/TW</strong> (25/10/2021) gắn ngăn chặn suy thoái với xây dựng, chỉnh đốn Đảng và hệ thống chính trị.</p></div>
               </div>
               <div class="tl-item anim-up d5">
                 <div class="tl-year">2024–2025</div>
                 <div class="tl-stem"></div>
-                <div class="tl-card"><div class="tl-org">Bộ Chính trị, Chính phủ</div><p class="tl-desc">Quy định 189 và Nghị quyết 193 phân rõ nhiệm vụ kiểm soát việc quản lý tài chính, tài sản công.</p></div>
+                <div class="tl-card"><div class="tl-org">Bộ Chính trị, Chính phủ</div><p class="tl-desc"><strong>Quy định 189-QĐ/TW</strong> và <strong>Nghị quyết 193/NQ-CP</strong> phân rõ nhiệm vụ kiểm soát tài chính, tài sản công.</p></div>
               </div>
               <div class="tl-item anim-up d6">
                 <div class="tl-year">2026</div>
                 <div class="tl-stem"></div>
-                <div class="tl-card"><div class="tl-org">Trung ương Đảng</div><p class="tl-desc">Nghị quyết 04 khóa XIV nhấn mạnh phòng ngừa từ sớm, tự kiểm tra và trách nhiệm người đứng đầu.</p></div>
+                <div class="tl-card"><div class="tl-org">Trung ương Đảng</div><p class="tl-desc"><strong>Nghị quyết 04-NQ/TW</strong> khóa XIV (01/4/2026) nhấn mạnh phòng ngừa từ sớm, tự kiểm tra và trách nhiệm người đứng đầu.</p></div>
               </div>
             </div>
           </div>
         </div>
-        <footer class="slide-footer"><span class="footer-cite"><span>VBHN 164/2026/VBHN-LQ-VPQH (Đ.15, Đ.23) • KL 21 • QĐ 189 • NQ 193 • NQ 04 [4–7,10]</span><a class="src-link" href="https://dangcongsan.vn/" target="_blank" rel="noopener">dangcongsan.vn ↗</a><a class="src-link" href="https://quochoi.vn/" target="_blank" rel="noopener">quochoi.vn ↗</a></span><span class="footer-num">08</span></footer>
+        <footer class="slide-footer"><span class="footer-cite"><span>Văn kiện chính thức: VBHN 164/2026 • KL 21-KL/TW • QĐ 189-QĐ/TW • NQ 193/NQ-CP • NQ 04-NQ/TW</span><a class="src-link" href="https://dangcongsan.vn/" target="_blank" rel="noopener">dangcongsan.vn ↗</a><a class="src-link" href="https://quochoi.vn/" target="_blank" rel="noopener">quochoi.vn ↗</a></span><span class="footer-num">08</span></footer>
       </section>
 
       <!-- ===================================================================
-           SLIDE 9: III. PHÒNG NGỪA TỪ SỚM (CHEVRON WORKFLOW)
+           SLIDE 9: III. PHÒNG NGỪA TỪ SỚM — TRÍCH LUẬT ĐIỀU 23 HIGHLIGHT
            =================================================================== -->
-      <section class="slide slide--light" data-title="III. Phòng ngừa từ sớm — Điều 23" data-note="Trong thư 1945, chữ 'tư túng' chỉ thói kéo người thân quen vào chức vụ. Ngày nay, Điều 23 Luật PCTN bắt buộc báo cáo xung đột lợi ích trước khi quyết định được ban hành.">
-        <svg class="drum-watermark" style="width:460px;height:460px;right:-150px;bottom:-150px;" viewBox="0 0 400 400" data-drum></svg>
+      <section class="slide slide--light" data-title="III. Phòng ngừa từ sớm — Dẫn chứng Điều 23 Luật PCTN" data-note="Trong thư 1945, chữ 'tư túng' chỉ thói kéo người thân quen vào chức vụ. Ngày nay, Điều 23 VBHN 164/2026/VBHN-LQ-VPQH bắt buộc báo cáo xung đột lợi ích trước khi quyết định được ban hành.">
+        <img class="drum-img" src="assets/drum_light.png" alt="" style="width:440px;height:440px;right:-150px;bottom:-150px;" />
         <header class="top-bar">
           <div class="top-bar__left"><img class="top-bar__star" src="assets/gold_star.png" alt="" /><span class="top-bar__kicker">III. Phòng ngừa từ sớm</span></div>
           <img class="top-bar__logo" src="assets/nhom1_logo.png" alt="Nhóm 1" />
@@ -357,33 +376,43 @@
         <div class="slide-body">
           <h2 class="slide-title anim-up d1">Khi người thân có lợi ích trong hồ sơ được giao</h2>
           <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__diamond"></div><div class="title-rule__gold"></div></div>
-          <div class="chevron-grid">
+          <div class="chevron-grid" style="margin-top:6px;">
             <div class="chev-col anim-left d3">
-              <div class="chev-head"><div class="chev-step">Bước 01</div><div class="chev-title">Dấu hiệu cần nhận ra</div></div>
-              <div class="chev-body">Quan hệ lợi ích có thể tác động đến tính khách quan của người thực hiện nhiệm vụ.</div>
+              <div class="chev-head" style="padding:16px 24px;"><div class="chev-step">Bước 01</div><div class="chev-title">Dấu hiệu cần nhận ra</div></div>
+              <div class="chev-body" style="min-height:142px;padding:18px 20px;font-size:15px;">Quan hệ lợi ích có thể tác động đến tính khách quan của người thực hiện nhiệm vụ.</div>
             </div>
             <div class="chev-col anim-left d4">
-              <div class="chev-head"><div class="chev-step">Bước 02</div><div class="chev-title">Trước khi quyết định</div></div>
-              <div class="chev-body">Người được giao nhiệm vụ phải báo cáo khi biết hoặc buộc phải biết có xung đột lợi ích.</div>
+              <div class="chev-head" style="padding:16px 26px 16px 30px;"><div class="chev-step">Bước 02</div><div class="chev-title">Trước khi quyết định</div></div>
+              <div class="chev-body" style="min-height:142px;padding:18px 20px;font-size:15px;">Người được giao nhiệm vụ phải báo cáo khi biết hoặc buộc phải biết có xung đột lợi ích.</div>
             </div>
             <div class="chev-col anim-left d5">
-              <div class="chev-head"><div class="chev-step">Bước 03</div><div class="chev-title">Trách nhiệm quản lý</div></div>
-              <div class="chev-body">Người có thẩm quyền xem xét biện pháp phù hợp, chẳng hạn giám sát việc thực hiện nhiệm vụ.</div>
+              <div class="chev-head" style="padding:16px 26px 16px 30px;"><div class="chev-step">Bước 03</div><div class="chev-title">Trách nhiệm quản lý</div></div>
+              <div class="chev-body" style="min-height:142px;padding:18px 20px;font-size:15px;">Người có thẩm quyền xem xét biện pháp phù hợp, chẳng hạn giám sát việc thực hiện nhiệm vụ.</div>
             </div>
           </div>
-          <div class="thesis-strip thesis-strip--light anim-up d6">
-            <img src="assets/gold_star.png" alt="" />
-            <span>Căn cứ pháp lý: Điều 23, Luật Phòng, chống tham nhũng (VBHN 164/2026/VBHN-LQ-VPQH) — Kiểm soát xung đột lợi ích.</span>
+
+          <!-- Highlighted Statutory Evidence Strip -->
+          <div class="ev-clip anim-up d6" style="margin-top:16px;">
+            <div class="ev-clip__bar" style="padding:7px 18px;">
+              <span>Trích căn cứ pháp lý • VBHN số 164/2026/VBHN-LQ-VPQH (29/9/2026)</span>
+              <span>ĐIỀU 23 — KIỂM SOÁT XUNG ĐỘT LỢI ÍCH</span>
+            </div>
+            <div class="ev-clip__paper" style="padding:13px 20px;">
+              <p class="ev-clip__excerpt" style="font-size:14.2px;">
+                “Người được giao thực hiện nhiệm vụ, công vụ nếu <mark class="ev-hl">biết hoặc buộc phải biết nhiệm vụ, công vụ được giao có xung đột lợi ích thì phải báo cáo người có thẩm quyền</mark> để xem xét, xử lý; người quản lý áp dụng biện pháp <mark class="ev-hl">giám sát, tạm đình chỉ hoặc chuyển người khác thực hiện</mark>.”
+              </p>
+            </div>
           </div>
         </div>
-        <footer class="slide-footer"><span class="footer-cite"><span>Tình huống minh họa của nhóm. VBHN 164/2026/VBHN-LQ-VPQH (29/9/2026), Điều 15 &amp; Điều 23. [4]</span><a class="src-link" href="https://vbpl.vn/" target="_blank" rel="noopener">vbpl.vn ↗</a></span><span class="footer-num">09</span></footer>
+        <footer class="slide-footer"><span class="footer-cite"><span>Quốc hội — VBHN 164/2026/VBHN-LQ-VPQH (29/9/2026), Điều 15 &amp; Điều 23</span><a class="src-link" href="https://vbpl.vn/" target="_blank" rel="noopener">vbpl.vn ↗</a><a class="src-link" href="https://quochoi.vn/" target="_blank" rel="noopener">quochoi.vn ↗</a></span><span class="footer-num">09</span></footer>
       </section>
 
       <!-- ===================================================================
-           SLIDE 10: III. PHÁT HIỆN VÀ XỬ LÝ (ASYMMETRIC SIDEBAR)
+           SLIDE 10: III. PHÁT HIỆN VÀ XỬ LÝ
            =================================================================== -->
-      <section class="slide slide--light" data-title="III. Phát hiện và xử lý — Ai vào cuộc?" data-note="Ba kênh phát hiện và xử lý phối hợp chặt chẽ: Kỷ luật Đảng theo thẩm quyền, Thanh tra/Kiểm toán/Điều tra trong bộ máy Nhà nước, và quyền giám sát, phản ánh của Nhân dân.">
-        <svg class="drum-watermark" style="width:460px;height:460px;right:-150px;bottom:-150px;" viewBox="0 0 400 400" data-drum></svg>
+      <section class="slide slide--light" data-title="III. Phát hiện và xử lý — Ai vào cuộc?" data-note="Ba kênh phát hiện và xử lý phối hợp chặt chẽ theo Nghị quyết 193/NQ-CP, Luật PCTN và Nghị quyết 04-NQ/TW: Kỷ luật Đảng, Thanh tra/Kiểm toán/Điều tra trong Nhà nước, và quyền giám sát của Nhân dân.">
+        <img class="drum-img" src="assets/drum_light.png" alt="" style="width:450px;height:450px;right:-150px;bottom:-150px;" />
+        <img class="lac-img" src="assets/lac_light.png" alt="" style="width:270px;right:40px;top:72px;" />
         <header class="top-bar">
           <div class="top-bar__left"><img class="top-bar__star" src="assets/gold_star.png" alt="" /><span class="top-bar__kicker">III. Phát hiện và xử lý</span></div>
           <img class="top-bar__logo" src="assets/nhom1_logo.png" alt="Nhóm 1" />
@@ -396,7 +425,7 @@
               <img src="assets/gold_star.png" alt="" />
               <h3>Ba tuyến giám sát &amp; xử lý đồng bộ</h3>
               <div class="asym-sidebar__bar"></div>
-              <p>Kỷ luật Đảng, xử lý pháp luật Nhà nước và quyền giám sát của Nhân dân.</p>
+              <p>Phân công, phối hợp chặt chẽ giữa cấp ủy, cơ quan thanh tra – tư pháp và giám sát của Nhân dân.</p>
             </aside>
             <div class="channel-list">
               <div class="channel-item anim-right d3">
@@ -414,14 +443,14 @@
             </div>
           </div>
         </div>
-        <footer class="slide-footer"><span class="footer-cite"><span>Giáo trình, tr. 157–164 [1] • NQ 193/NQ-CP [10] • Luật PCTN [4] • NQ 04-NQ/TW [7]</span><a class="src-link" href="https://chinhphu.vn/" target="_blank" rel="noopener">chinhphu.vn ↗</a></span><span class="footer-num">10</span></footer>
+        <footer class="slide-footer"><span class="footer-cite"><span>Nghị quyết 193/NQ-CP (27/6/2025) • Luật Phòng, chống tham nhũng • Nghị quyết 04-NQ/TW (2026)</span><a class="src-link" href="https://chinhphu.vn/" target="_blank" rel="noopener">chinhphu.vn ↗</a></span><span class="footer-num">10</span></footer>
       </section>
 
       <!-- ===================================================================
-           SLIDE 11: IV. TRƯỜNG HỢP THỰC TẾ — 28.03.2025
+           SLIDE 11: IV. TRƯỜNG HỢP THỰC TẾ — BẰNG CHỨNG 528/KL-TTCP
            =================================================================== -->
-      <section class="slide slide--light" data-title="IV. Trường hợp thực tế — Kết luận 528/KL-TTCP" data-note="Phần IV: Ngày 28/3/2025, Thanh tra Chính phủ ban hành Kết luận 528/KL-TTCP về cơ sở 2 Bệnh viện Bạch Mai và Việt Đức, chuyển hồ sơ 2 nội dung có dấu hiệu vi phạm đấu thầu tới Bộ Công an.">
-        <svg class="drum-watermark" style="width:460px;height:460px;right:-150px;bottom:-150px;" viewBox="0 0 400 400" data-drum></svg>
+      <section class="slide slide--light" data-title="IV. Trường hợp thực tế — Kết luận 528/KL-TTCP" data-note="Ngày 28/3/2025, Thanh tra Chính phủ ban hành Kết luận 528/KL-TTCP về cơ sở 2 Bệnh viện Bạch Mai và Việt Đức, chuyển hồ sơ 2 nội dung có dấu hiệu vi phạm đấu thầu tới Bộ Công an.">
+        <img class="drum-img" src="assets/drum_light.png" alt="" style="width:450px;height:450px;right:-150px;bottom:-150px;" />
         <header class="top-bar">
           <div class="top-bar__left"><img class="top-bar__star" src="assets/gold_star.png" alt="" /><span class="top-bar__kicker">IV. Trường hợp thực tế &nbsp;/&nbsp; 28.03.2025</span></div>
           <img class="top-bar__logo" src="assets/nhom1_logo.png" alt="Nhóm 1" />
@@ -432,28 +461,28 @@
           <div class="dossier-grid">
             <div class="photo-card anim-zoom d3">
               <div class="photo-card__img" data-zoom="assets/image9.png"><img src="assets/image9.png" alt="Kiểm tra tại cơ sở 2 Bệnh viện Việt Đức" /></div>
-              <div class="photo-card__cap">Kiểm tra tại cơ sở 2 Bệnh viện Việt Đức. Ảnh VGP/Đức Tuân. [14]</div>
+              <div class="photo-card__cap">Kiểm tra tại cơ sở 2 Bệnh viện Việt Đức. Ảnh VGP/Đức Tuân (31/10/2025).</div>
             </div>
             <div class="dossier-right">
               <div class="kl-box anim-right d4">
-                <div class="kl-box__hdr">Văn bản chính thức &nbsp;•&nbsp; Số 528/KL-TTCP (28/03/2025)</div>
+                <div class="kl-box__hdr">Bản chụp văn bản chính thức &nbsp;•&nbsp; Số 528/KL-TTCP (28/03/2025)</div>
                 <div class="kl-box__img" data-zoom="assets/image10.png"><img src="assets/image10.png" alt="Kết luận Thanh tra 528/KL-TTCP" /></div>
               </div>
               <div class="police-callout anim-up d5">
-                <div class="police-callout__hdr"><img src="assets/gold_star.png" alt="" /><h4>Thanh tra chuyển hồ sơ tới Bộ Công an</h4></div>
-                <p>Hai nội dung có dấu hiệu vi phạm về đấu thầu liên quan đến bốn gói thầu tư vấn và gói thiết bị y tế Bạch Mai 01.</p>
+                <div class="police-callout__hdr"><img src="assets/gold_star.png" alt="" /><h4>Phần IV, Mục 2.1 — Chuyển hồ sơ tới Bộ Công an</h4></div>
+                <p>Chuyển hồ sơ <strong>hai nội dung có dấu hiệu vi phạm về đấu thầu</strong> liên quan đến <strong>bốn gói thầu tư vấn</strong> và <strong>gói thiết bị y tế Bạch Mai 01</strong> để xem xét, điều tra, xử lý.</p>
               </div>
             </div>
           </div>
         </div>
-        <footer class="slide-footer"><span class="footer-cite"><span>Thanh tra Chính phủ, Kết luận 528/KL-TTCP (28/3/2025), phần IV, mục 2.1. [8]</span><a class="src-link" href="https://thanhtra.gov.vn/" target="_blank" rel="noopener">thanhtra.gov.vn ↗</a></span><span class="footer-num">11</span></footer>
+        <footer class="slide-footer"><span class="footer-cite"><span>Thanh tra Chính phủ, Kết luận 528/KL-TTCP (28/3/2025), Phần IV, Mục 2.1</span><a class="src-link" href="https://thanhtra.gov.vn/" target="_blank" rel="noopener">thanhtra.gov.vn ↗</a></span><span class="footer-num">11</span></footer>
       </section>
 
       <!-- ===================================================================
-           SLIDE 12: HAI QUYẾT ĐỊNH, HAI LOẠI TRÁCH NHIỆM
+           SLIDE 12: HAI QUYẾT ĐỊNH — TRÍCH DẪN CHỨNG VĂN BẢN HIGHLIGHT
            =================================================================== -->
-      <section class="slide slide--light" data-title="IV. Hai quyết định, hai loại trách nhiệm" data-note="Phân tách rõ 2 loại trách nhiệm: kỷ luật Đảng (khai trừ ngày 19/7/2025) và xét xử pháp lý (phán quyết phúc thẩm 07/10/2026). Ngoài ra người bệnh vẫn đặt câu hỏi: bao giờ bệnh viện thực sự phục vụ khám chữa bệnh?">
-        <svg class="drum-watermark" style="width:460px;height:460px;right:-150px;bottom:-150px;" viewBox="0 0 400 400" data-drum></svg>
+      <section class="slide slide--light" data-title="IV. Hai quyết định, hai loại trách nhiệm (Dẫn chứng gốc)" data-note="Phân tách rõ 2 loại trách nhiệm bằng 2 dẫn chứng văn bản gốc có đánh dấu highlight: Thông báo Hội nghị Trung ương 12 khóa XIII (19/7/2025) và tường thuật phán quyết phúc thẩm trên Báo Nhân Dân (07/10/2026).">
+        <img class="drum-img" src="assets/drum_light.png" alt="" style="width:450px;height:450px;right:-150px;bottom:-150px;" />
         <header class="top-bar">
           <div class="top-bar__left"><img class="top-bar__star" src="assets/gold_star.png" alt="" /><span class="top-bar__kicker">IV. Trường hợp thực tế</span></div>
           <img class="top-bar__logo" src="assets/nhom1_logo.png" alt="Nhóm 1" />
@@ -461,35 +490,48 @@
         <div class="slide-body">
           <h2 class="slide-title anim-up d1">Hai quyết định, hai loại trách nhiệm</h2>
           <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__diamond"></div><div class="title-rule__gold"></div></div>
-          <div class="diptych-grid">
-            <article class="decision-card anim-left d3">
-              <div class="decision-card__hdr">
-                <div class="decision-tag">Kỷ luật trong Đảng</div>
-                <div class="decision-date">19.07.2025</div>
+          <div class="diptych-grid" style="height:488px;align-items:stretch;">
+            <!-- Left Official Communiqué Clipping -->
+            <article class="ev-clip anim-left d3">
+              <div class="ev-clip__bar"><span>Kỷ luật trong Đảng</span><span>19.07.2025</span></div>
+              <div class="ev-clip__paper">
+                <div class="ev-clip__masthead"><span>BAN CHẤP HÀNH TRUNG ƯƠNG KHÓA XIII</span><span>HỘI NGHỊ LẦN THỨ 12</span></div>
+                <div class="ev-clip__headline">Thông báo về công tác cán bộ và thi hành kỷ luật Đảng</div>
+                <p class="ev-clip__excerpt">
+                  “Ban Chấp hành Trung ương Đảng đã xem xét, quyết định <mark class="ev-hl">thi hành kỷ luật bằng hình thức khai trừ ra khỏi Đảng</mark> đối với đồng chí <strong>Nguyễn Thị Kim Tiến</strong>, nguyên Ủy viên Trung ương Đảng, nguyên Bí thư Ban cán sự đảng, nguyên Bộ trưởng Bộ Y tế.”
+                </p>
               </div>
-              <div class="decision-body">Trung ương quyết định khai trừ nguyên Bộ trưởng Bộ Y tế Nguyễn Thị Kim Tiến ra khỏi Đảng.</div>
-            </article>
-            <article class="decision-card decision-card--legal anim-right d4">
-              <div class="decision-card__hdr">
-                <div class="decision-tag">Xét xử pháp lý</div>
-                <div class="decision-date">07.10.2026</div>
+              <div class="ev-clip__foot">
+                <span>Thông báo HNTW 12 khóa XIII, công bố 19/7/2025</span>
+                <a class="src-link" href="https://dangcongsan.vn/" target="_blank" rel="noopener">dangcongsan.vn ↗</a>
               </div>
-              <div class="decision-body">Tòa phúc thẩm giảm án từ 6 năm xuống 3 năm tù về tội vi phạm quy định quản lý, sử dụng tài sản Nhà nước gây thất thoát, lãng phí.</div>
             </article>
-          </div>
-          <div class="thesis-strip thesis-strip--light anim-up d5" style="margin-top:24px;font-size:16px;">
-            <img src="assets/gold_star.png" alt="" />
-            <span>Tòa ghi nhận bà Nguyễn Thị Kim Tiến đã nộp đủ 108 tỷ đồng khắc phục hậu quả.</span>
+
+            <!-- Right Appellate Court Press Clipping -->
+            <article class="ev-clip anim-right d4">
+              <div class="ev-clip__bar" style="background:linear-gradient(90deg,#3d0306,#6b080d);"><span>Phán quyết tư pháp</span><span>07.10.2026</span></div>
+              <div class="ev-clip__paper">
+                <div class="ev-clip__masthead"><span>BÁO NHÂN DÂN — TƯỜNG THUẬT XÉT XỬ</span><span>07/10/2026</span></div>
+                <div class="ev-clip__headline">“Cựu Bộ trưởng Y tế Nguyễn Thị Kim Tiến được giảm 3 năm tù”</div>
+                <p class="ev-clip__excerpt">
+                  Tòa phúc thẩm quyết định <mark class="ev-hl">giảm án từ 6 năm xuống 3 năm tù</mark> về tội <em>vi phạm quy định về quản lý, sử dụng tài sản Nhà nước gây thất thoát, lãng phí</em>. Hội đồng xét xử ghi nhận bị cáo <mark class="ev-hl">đã nộp đủ 108 tỷ đồng khắc phục hậu quả</mark> và hỗ trợ thêm 1,1 tỷ đồng cho các bị cáo khác.
+                </p>
+              </div>
+              <div class="ev-clip__foot">
+                <span>Báo Nhân Dân, xuất bản ngày 07/10/2026</span>
+                <a class="src-link" href="https://nhandan.vn/" target="_blank" rel="noopener">nhandan.vn ↗</a>
+              </div>
+            </article>
           </div>
         </div>
-        <footer class="slide-footer"><span class="footer-cite"><span>Thông báo HNTW 12 khóa XIII (19/7/2025) [11] • Báo Nhân Dân (07/10/2026) [12]</span><a class="src-link" href="https://dangcongsan.vn/" target="_blank" rel="noopener">dangcongsan.vn ↗</a><a class="src-link" href="https://nhandan.vn/" target="_blank" rel="noopener">nhandan.vn ↗</a></span><span class="footer-num">12</span></footer>
+        <footer class="slide-footer"><span class="footer-cite"><span>Thông báo Hội nghị Trung ương 12 khóa XIII (19/7/2025) • Báo Nhân Dân (07/10/2026)</span><a class="src-link" href="https://dangcongsan.vn/" target="_blank" rel="noopener">dangcongsan.vn ↗</a><a class="src-link" href="https://nhandan.vn/" target="_blank" rel="noopener">nhandan.vn ↗</a></span><span class="footer-num">12</span></footer>
       </section>
 
       <!-- ===================================================================
            SLIDE 13: IV. KẾT QUẢ 6 THÁNG ĐẦU NĂM 2026 (DARK EXECUTIVE KPI)
            =================================================================== -->
-      <section class="slide slide--dark" data-title="IV. Kết quả 6 tháng đầu năm 2026" data-note="Báo cáo tại Phiên họp thứ 30 Ban Chỉ đạo Trung ương ngày 18/6/2026. Lưu ý hai số liệu có phạm vi thống kê khác nhau: kiến nghị thu hồi qua thanh tra/kiểm toán và tài sản đã thu hồi trong thi hành án dân sự.">
-        <svg class="drum-watermark" style="width:520px;height:520px;right:-160px;top:-120px;" viewBox="0 0 400 400" data-drum></svg>
+      <section class="slide slide--dark" data-title="IV. Kết quả 6 tháng đầu năm 2026 — Phiên họp thứ 30" data-note="Báo cáo tại Phiên họp thứ 30 Ban Chỉ đạo Trung ương ngày 18/6/2026. Lưu ý hai số liệu có phạm vi thống kê khác nhau: kiến nghị thu hồi qua thanh tra/kiểm toán và tài sản đã thu hồi trong thi hành án dân sự.">
+        <img class="drum-img" src="assets/drum_dark.png" alt="" style="width:520px;height:520px;right:-160px;top:-120px;" />
         <header class="top-bar">
           <div class="top-bar__left"><img class="top-bar__star" src="assets/gold_star.png" alt="" /><span class="top-bar__kicker">IV. Kết quả &nbsp;/&nbsp; Sáu tháng đầu năm 2026</span></div>
           <img class="top-bar__logo" src="assets/nhom1_logo.png" alt="Nhóm 1" />
@@ -513,18 +555,20 @@
             </div>
             <div class="meeting-frame anim-zoom d4">
               <div class="meeting-frame__img" data-zoom="assets/image11.png"><img src="assets/image11.png" alt="Phiên họp thứ 30 Ban Chỉ đạo Trung ương" /></div>
-              <div class="meeting-frame__cap">Phiên họp thứ 30, ngày 18/6/2026. Ảnh TTXVN. [9]</div>
+              <div class="meeting-frame__cap">Phiên họp thứ 30 Ban Chỉ đạo Trung ương, ngày 18/6/2026. Ảnh TTXVN.</div>
             </div>
           </div>
         </div>
-        <footer class="slide-footer"><span class="footer-cite"><span>Báo Điện tử Chính phủ, Phiên họp thứ 30 Ban Chỉ đạo Trung ương ngày 18/6/2026. [9]</span><a class="src-link" href="https://baochinhphu.vn/" target="_blank" rel="noopener">baochinhphu.vn ↗</a></span><span class="footer-num">13</span></footer>
+        <footer class="slide-footer"><span class="footer-cite"><span>Báo Điện tử Chính phủ, Phiên họp thứ 30 Ban Chỉ đạo Trung ương ngày 18/6/2026</span><a class="src-link" href="https://baochinhphu.vn/" target="_blank" rel="noopener">baochinhphu.vn ↗</a></span><span class="footer-num">13</span></footer>
       </section>
 
       <!-- ===================================================================
            SLIDE 14: V. Ý NGHĨA VÀ VẤN ĐỀ ĐẶT RA
            =================================================================== -->
-      <section class="slide slide--light" data-title="V. Ý nghĩa và vấn đề đặt ra" data-note="Phần V: Ý nghĩa nhìn từ 3 phía: Đảng (phục hồi kỷ luật & sức lãnh đạo), Nhà nước (bảo vệ nguồn lực công, sửa kẽ hở quy trình), và Nhân dân (củng cố niềm tin qua kết quả thực chất).">
-        <svg class="drum-watermark" style="width:460px;height:460px;right:-150px;bottom:-150px;" viewBox="0 0 400 400" data-drum></svg>
+      <section class="slide slide--light" data-title="V. Ý nghĩa và vấn đề đặt ra" data-note="Ý nghĩa nhìn từ 3 phía: Đảng (phục hồi kỷ luật & sức lãnh đạo), Nhà nước (bảo vệ nguồn lực công, sửa kẽ hở quy trình), và Nhân dân (củng cố niềm tin qua kết quả thực chất).">
+        <img class="drum-img" src="assets/drum_light.png" alt="" style="width:450px;height:450px;right:-150px;bottom:-150px;" />
+        <img class="lac-img" src="assets/lac_light.png" alt="" style="width:270px;right:40px;top:72px;" />
+        <img class="badinh-img" src="assets/badinh_light.png" alt="" />
         <header class="top-bar">
           <div class="top-bar__left"><img class="top-bar__star" src="assets/gold_star.png" alt="" /><span class="top-bar__kicker">V. Ý nghĩa và vấn đề đặt ra</span></div>
           <img class="top-bar__logo" src="assets/nhom1_logo.png" alt="Nhóm 1" />
@@ -559,14 +603,15 @@
             </div>
           </div>
         </div>
-        <footer class="slide-footer"><span class="footer-cite">Giáo trình, tr. 157–168. [1] &nbsp;•&nbsp; Nghị quyết 04-NQ/TW. [7] &nbsp;•&nbsp; Phiên họp thứ 30. [9]</span><span class="footer-num">14</span></footer>
+        <footer class="slide-footer"><span class="footer-cite"><span>Nghị quyết 04-NQ/TW khóa XIV (01/4/2026) • Báo cáo Phiên họp thứ 30 (18/6/2026)</span><a class="src-link" href="https://baochinhphu.vn/" target="_blank" rel="noopener">baochinhphu.vn ↗</a></span><span class="footer-num">14</span></footer>
       </section>
 
       <!-- ===================================================================
            SLIDE 15: V. LIÊN HỆ TRÁCH NHIỆM
            =================================================================== -->
       <section class="slide slide--light" data-title="V. Liên hệ trách nhiệm" data-note="Liên hệ trách nhiệm cụ thể từ người đứng đầu, cán bộ đảng viên đến chính sinh viên trong quản lý quỹ chung và trung thực học thuật.">
-        <svg class="drum-watermark" style="width:460px;height:460px;right:-150px;bottom:-150px;" viewBox="0 0 400 400" data-drum></svg>
+        <img class="drum-img" src="assets/drum_light.png" alt="" style="width:450px;height:450px;right:-150px;bottom:-150px;" />
+        <img class="lac-img" src="assets/lac_light.png" alt="" style="width:270px;right:40px;top:72px;" />
         <header class="top-bar">
           <div class="top-bar__left"><img class="top-bar__star" src="assets/gold_star.png" alt="" /><span class="top-bar__kicker">V. Liên hệ trách nhiệm</span></div>
           <img class="top-bar__logo" src="assets/nhom1_logo.png" alt="Nhóm 1" />
@@ -598,17 +643,19 @@
             </div>
           </div>
         </div>
-        <footer class="slide-footer"><span class="footer-cite">Liên hệ của Nhóm 1 từ giáo trình, tr. 165–166 [1] và Luật Phòng, chống tham nhũng, Điều 23. [4]</span><span class="footer-num">15</span></footer>
+        <footer class="slide-footer"><span class="footer-cite"><span>Liên hệ trách nhiệm của Nhóm 1 • Đối chiếu Luật Phòng, chống tham nhũng, Điều 23</span><a class="src-link" href="https://vbpl.vn/" target="_blank" rel="noopener">vbpl.vn ↗</a></span><span class="footer-num">15</span></footer>
       </section>
 
       <!-- ===================================================================
-           SLIDE 16: KẾT — LỜI HỒI ÂM CỦA NHÓM 1
+           SLIDE 16: KẾT — LỜI HỒI ÂM CỦA NHÓM 1 (TRỐNG ĐỒNG + CHIM LẠC + LĂNG BÁC)
            =================================================================== -->
       <section class="slide slide--dark" data-title="Lời hồi âm của Nhóm 1 — Trân trọng cảm ơn" data-note="Lá thư năm 1945 kết bằng mong muốn người nhận tiến bộ. Với nhóm mình, lời hồi âm thuyết phục nhất là khi người từng lên tiếng có thể thấy việc mình phản ánh đã được sửa. Trân trọng cảm ơn thầy và các bạn!">
         <div class="hero-frame"></div>
         <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
         <div class="sunburst-halo" style="right:-60px;top:80px;"></div>
-        <svg class="drum-watermark" style="width:620px;height:620px;left:-140px;bottom:-140px;" viewBox="0 0 400 400" data-drum></svg>
+        <img class="drum-img" src="assets/drum_dark.png" alt="" style="width:600px;height:600px;left:-150px;bottom:-150px;" />
+        <img class="lac-img" src="assets/lac_dark.png" alt="" style="width:380px;left:36px;top:76px;opacity:0.20;" />
+        <img class="badinh-img" src="assets/badinh_dark.png" alt="" style="opacity:0.20;" />
         <div class="hero-top-meta">
           <div class="top-bar__left anim-left d1"><img class="top-bar__star" src="assets/gold_star.png" alt="" /><span class="top-bar__kicker">Lời hồi âm của Nhóm 1</span></div>
           <img class="top-bar__logo anim-right d1" src="assets/nhom1_logo.png" alt="Nhóm 1" style="height:44px;" />
@@ -625,77 +672,17 @@
           <div class="closing-lotus anim-zoom d3"><img src="assets/lotus_dark.png" alt="Hoa sen vàng" /></div>
         </div>
       </section>
-
-      <!-- ===================================================================
-           SLIDES 17, 18, 19: PHỤ LỤC TÀI LIỆU THAM KHẢO
-           =================================================================== -->
-      <section class="slide slide--light" data-title="Phụ lục 1/3 — Giáo trình, tác phẩm và căn cứ pháp lý" data-note="Danh mục tài liệu tham khảo phần 1/3: Giáo trình, tác phẩm của Chủ tịch Hồ Chí Minh và căn cứ pháp lý.">
-        <header class="top-bar">
-          <div class="top-bar__left"><img class="top-bar__star" src="assets/gold_star.png" alt="" /><span class="top-bar__kicker">Phụ lục &nbsp;/&nbsp; 1 trong 3</span></div>
-          <img class="top-bar__logo" src="assets/nhom1_logo.png" alt="Nhóm 1" />
-        </header>
-        <div class="slide-body">
-          <h2 class="slide-title anim-up d1">Giáo trình, tác phẩm và căn cứ pháp lý</h2>
-          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__diamond"></div><div class="title-rule__gold"></div></div>
-          <div class="ref-list">
-            <div class="ref-item anim-up d2"><div class="ref-code">[1]</div><div><div class="ref-main">Bộ GD&amp;ĐT (2021). Giáo trình Tư tưởng Hồ Chí Minh.<a class="ref-link" href="https://nxbctqg.org.vn/" target="_blank" rel="noopener">nxbctqg.org.vn ↗</a></div><div class="ref-sub">Chương 4, tr. 123–168. NXB Chính trị quốc gia Sự thật. Đối chiếu Hồ Chí Minh (1927), Đường cách mệnh.</div></div></div>
-            <div class="ref-item anim-up d3"><div class="ref-code">[2]</div><div><div class="ref-main">Hồ Chí Minh (1945). Thư gửi Ủy ban nhân dân các kỳ, tỉnh, huyện và làng.<a class="ref-link" href="https://tulieuvankien.dangcongsan.vn/" target="_blank" rel="noopener">tulieuvankien.dangcongsan.vn ↗</a><a class="ref-link" href="https://hochiminh.vn/" target="_blank" rel="noopener">hochiminh.vn ↗</a></div><div class="ref-sub">Hồ Chí Minh Toàn tập, tập 4, Phần C, tr. 64–66. Báo Cứu quốc, số 69, ngày 17/10/1945.</div></div></div>
-            <div class="ref-item anim-up d4"><div class="ref-code">[3]</div><div><div class="ref-main">Hồ Chí Minh (1969). Nâng cao đạo đức cách mạng, quét sạch chủ nghĩa cá nhân.<a class="ref-link" href="https://nhandan.vn/" target="_blank" rel="noopener">nhandan.vn ↗</a></div><div class="ref-sub">Báo Nhân Dân, số 5409, ngày 03/02/1969.</div></div></div>
-            <div class="ref-item anim-up d5"><div class="ref-code">[4]</div><div><div class="ref-main">Quốc hội. Luật Phòng, chống tham nhũng năm 2018 (Luật số 36/2018/QH14).<a class="ref-link" href="https://vbpl.vn/" target="_blank" rel="noopener">vbpl.vn ↗</a><a class="ref-link" href="https://quochoi.vn/" target="_blank" rel="noopener">quochoi.vn ↗</a></div><div class="ref-sub">Văn bản hợp nhất số 164/2026/VBHN-LQ-VPQH ngày 29/9/2026. Đối chiếu Điều 3, Điều 15 và Điều 23.</div></div></div>
-            <div class="ref-item anim-up d6"><div class="ref-code">[5]</div><div><div class="ref-main">Ban Chấp hành Trung ương khóa XIII. Kết luận 21-KL/TW.<a class="ref-link" href="https://dangcongsan.vn/" target="_blank" rel="noopener">dangcongsan.vn ↗</a></div><div class="ref-sub">Ngày 25/10/2021, về xây dựng, chỉnh đốn Đảng và hệ thống chính trị.</div></div></div>
-          </div>
-        </div>
-        <footer class="slide-footer"><span class="footer-cite">Nhóm 1 &nbsp;/&nbsp; Tư tưởng Hồ Chí Minh &nbsp;/&nbsp; GED104V1</span><span class="footer-num">17</span></footer>
-      </section>
-
-      <section class="slide slide--light" data-title="Phụ lục 2/3 — Văn kiện và tài liệu thực tiễn" data-note="Danh mục tài liệu tham khảo phần 2/3: Các văn kiện của Đảng, Chính phủ và Thanh tra Chính phủ.">
-        <header class="top-bar">
-          <div class="top-bar__left"><img class="top-bar__star" src="assets/gold_star.png" alt="" /><span class="top-bar__kicker">Phụ lục &nbsp;/&nbsp; 2 trong 3</span></div>
-          <img class="top-bar__logo" src="assets/nhom1_logo.png" alt="Nhóm 1" />
-        </header>
-        <div class="slide-body">
-          <h2 class="slide-title anim-up d1">Văn kiện và tài liệu thực tiễn</h2>
-          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__diamond"></div><div class="title-rule__gold"></div></div>
-          <div class="ref-list">
-            <div class="ref-item anim-up d2"><div class="ref-code">[6]</div><div><div class="ref-main">Bộ Chính trị. Quy định 189-QĐ/TW.<a class="ref-link" href="https://dangcongsan.vn/" target="_blank" rel="noopener">dangcongsan.vn ↗</a></div><div class="ref-sub">Ngày 08/10/2024, về kiểm soát quyền lực trong quản lý tài chính, tài sản công.</div></div></div>
-            <div class="ref-item anim-up d3"><div class="ref-code">[7]</div><div><div class="ref-main">Ban Chấp hành Trung ương khóa XIV. Nghị quyết 04-NQ/TW.<a class="ref-link" href="https://dangcongsan.vn/" target="_blank" rel="noopener">dangcongsan.vn ↗</a></div><div class="ref-sub">Ngày 01/4/2026, về phòng, chống tham nhũng, lãng phí, tiêu cực trong giai đoạn mới.</div></div></div>
-            <div class="ref-item anim-up d4"><div class="ref-code">[8]</div><div><div class="ref-main">Thanh tra Chính phủ. Kết luận 528/KL-TTCP.<a class="ref-link" href="https://thanhtra.gov.vn/" target="_blank" rel="noopener">thanhtra.gov.vn ↗</a></div><div class="ref-sub">Ngày 28/3/2025, về hai dự án cơ sở 2 Bệnh viện Bạch Mai và Việt Đức, Phần IV, Mục 2.1.</div></div></div>
-            <div class="ref-item anim-up d5"><div class="ref-code">[9]</div><div><div class="ref-main">Báo Điện tử Chính phủ. Phiên họp thứ 30 của Ban Chỉ đạo Trung ương.<a class="ref-link" href="https://baochinhphu.vn/" target="_blank" rel="noopener">baochinhphu.vn ↗</a></div><div class="ref-sub">Ngày 18/6/2026. Kết quả sáu tháng đầu năm và yêu cầu thu hồi tài sản.</div></div></div>
-            <div class="ref-item anim-up d6"><div class="ref-code">[10]</div><div><div class="ref-main">Chính phủ. Nghị quyết 193/NQ-CP.<a class="ref-link" href="https://chinhphu.vn/" target="_blank" rel="noopener">chinhphu.vn ↗</a></div><div class="ref-sub">Ngày 27/6/2025, chương trình hành động thực hiện Quy định 189-QĐ/TW.</div></div></div>
-          </div>
-        </div>
-        <footer class="slide-footer"><span class="footer-cite">Nhóm 1 &nbsp;/&nbsp; Tư tưởng Hồ Chí Minh &nbsp;/&nbsp; GED104V1</span><span class="footer-num">18</span></footer>
-      </section>
-
-      <section class="slide slide--light" data-title="Phụ lục 3/3 — Tư liệu xét xử và hình ảnh" data-note="Danh mục tài liệu tham khảo phần 3/3: Tư liệu xét xử và nguồn hình ảnh chính thống.">
-        <header class="top-bar">
-          <div class="top-bar__left"><img class="top-bar__star" src="assets/gold_star.png" alt="" /><span class="top-bar__kicker">Phụ lục &nbsp;/&nbsp; 3 trong 3</span></div>
-          <img class="top-bar__logo" src="assets/nhom1_logo.png" alt="Nhóm 1" />
-        </header>
-        <div class="slide-body">
-          <h2 class="slide-title anim-up d1">Tư liệu xét xử và hình ảnh</h2>
-          <div class="title-rule anim-draw d2"><div class="title-rule__crimson"></div><div class="title-rule__diamond"></div><div class="title-rule__gold"></div></div>
-          <div class="ref-list">
-            <div class="ref-item anim-up d2"><div class="ref-code">[11]</div><div><div class="ref-main">Thông báo Hội nghị lần thứ 12 Ban Chấp hành Trung ương Đảng khóa XIII.<a class="ref-link" href="https://dangcongsan.vn/" target="_blank" rel="noopener">dangcongsan.vn ↗</a></div><div class="ref-sub">Công bố ngày 19/7/2025, phần công tác cán bộ.</div></div></div>
-            <div class="ref-item anim-up d3"><div class="ref-code">[12]</div><div><div class="ref-main">Báo Nhân Dân. Cựu Bộ trưởng Y tế Nguyễn Thị Kim Tiến được giảm 3 năm tù.<a class="ref-link" href="https://nhandan.vn/" target="_blank" rel="noopener">nhandan.vn ↗</a></div><div class="ref-sub">Ngày 07/10/2026, tường thuật phán quyết phúc thẩm.</div></div></div>
-            <div class="ref-item anim-up d4"><div class="ref-code">[13]</div><div><div class="ref-main">Ảnh chân dung Hồ Chí Minh, khoảng năm 1946.</div><div class="ref-sub">Wikimedia Commons, tệp Ho Chi Minh 1946.jpg. Tác giả chưa rõ.</div></div></div>
-            <div class="ref-item anim-up d5"><div class="ref-code">[14]</div><div><div class="ref-main">Ảnh kiểm tra tại cơ sở 2 Bệnh viện Việt Đức. VGP/Đức Tuân.</div><div class="ref-sub">Báo Điện tử Chính phủ, bài đăng ngày 31/10/2025.</div></div></div>
-            <div class="ref-item anim-up d6"><div class="ref-code">[15]</div><div><div class="ref-main">Minh họa hoa sen. Popular Science Monthly, tập 67, tr. 187.</div><div class="ref-sub">Bản khắc đăng lại trên Wikimedia Commons. Ảnh phiên họp do TTXVN cung cấp tại nguồn [9].</div></div></div>
-          </div>
-        </div>
-        <footer class="slide-footer"><span class="footer-cite">Nhóm 1 &nbsp;/&nbsp; Tư tưởng Hồ Chí Minh &nbsp;/&nbsp; GED104V1</span><span class="footer-num">19</span></footer>
-      </section>
     </main>
   </div>
 
   <div id="progress-bar"></div>
   <nav id="hud" aria-label="Điều khiển trình chiếu">
     <button class="hud-btn" id="btn-prev" title="Slide trước (←)">◀</button>
-    <span id="hud-counter">01 / 19</span>
+    <span id="hud-counter">01 / 16</span>
     <button class="hud-btn" id="btn-next" title="Slide tiếp (→ / Space)">▶</button>
     <button class="hud-btn" id="btn-timer" title="Bấm để bắt đầu / tạm dừng đồng hồ thuyết trình">⏱ 00:00</button>
     <button class="hud-btn" id="btn-notes" title="Ghi chú thuyết trình (N)">Ghi chú (N)</button>
-    <button class="hud-btn" id="btn-grid" title="Tổng quan 19 slide (G)">Danh sách (G)</button>
+    <button class="hud-btn" id="btn-grid" title="Tổng quan 16 slide (G)">Danh sách (G)</button>
     <button class="hud-btn" id="btn-fs" title="Toàn màn hình (F)">Toàn màn hình (F)</button>
   </nav>
 
@@ -706,7 +693,7 @@
 
   <div id="overview">
     <div class="overview-hdr">
-      <h3 style="font-family:var(--font-serif);font-size:24px;">Tổng quan 19 Slide — Nhóm 1 (GED104V1)</h3>
+      <h3 style="font-family:var(--font-serif);font-size:24px;">Tổng quan 16 Slide — Nhóm 1 (GED104V1)</h3>
       <button class="hud-btn" id="btn-close-grid">Đóng (Esc)</button>
     </div>
     <div class="overview-grid" id="overview-grid"></div>
