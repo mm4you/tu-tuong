@@ -252,10 +252,25 @@
     }
   }
 
+  function forceLoadAllImages() {
+    const imgs = Array.from(document.querySelectorAll('img'));
+    const waits = imgs.map((img) => {
+      if (img.loading === 'lazy') img.loading = 'eager';
+      if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+      return new Promise((res) => {
+        img.addEventListener('load', res, { once: true });
+        img.addEventListener('error', res, { once: true });
+        setTimeout(res, 3000);
+      });
+    });
+    return Promise.all(waits);
+  }
+
   function prepareForPrint() {
     lightbox.classList.remove('open');
     overview.classList.remove('open');
     notesDrawer.classList.remove('open');
+    document.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
     document.querySelectorAll('[data-count]').forEach((el) => {
       const target = parseFloat(el.dataset.count);
       const decimals = parseInt(el.dataset.decimals || '0', 10);
@@ -271,10 +286,11 @@
     overview.classList.remove('open');
     syncModalState();
     prepareForPrint();
+    const runPrint = () => forceLoadAllImages().then(() => window.print());
     if (document.fullscreenElement) {
-      document.exitFullscreen?.().finally(() => setTimeout(() => window.print(), 180));
+      document.exitFullscreen?.().finally(() => setTimeout(runPrint, 180));
     } else {
-      window.print();
+      runPrint();
     }
   }
 
@@ -286,10 +302,11 @@
     vaultPageStyle = document.createElement('style');
     vaultPageStyle.textContent = '@page { size: A4 portrait; margin: 14mm 15mm; }';
     document.head.appendChild(vaultPageStyle);
+    const runPrint = () => forceLoadAllImages().then(() => window.print());
     if (document.fullscreenElement) {
-      document.exitFullscreen?.().finally(() => setTimeout(() => window.print(), 180));
+      document.exitFullscreen?.().finally(() => setTimeout(runPrint, 180));
     } else {
-      window.print();
+      runPrint();
     }
   }
 
@@ -344,8 +361,14 @@
   window.addEventListener('beforeprint', prepareForPrint);
   window.addEventListener('afterprint', clearVaultPrintMode);
 
-  // Support opening directly in print-vault mode via ?print=vault
-  if (new URLSearchParams(window.location.search).get('print') === 'vault') {
+  // Support opening directly in print-slides or print-vault mode via ?print=slides / ?print=vault
+  const printParam = new URLSearchParams(window.location.search).get('print');
+  if (printParam === 'slides') {
+    prepareForPrint();
+    forceLoadAllImages();
+  } else if (printParam === 'vault') {
+    prepareForPrint();
+    forceLoadAllImages();
     vaultModal?.classList.add('open');
     document.documentElement.classList.add('print-vault');
     document.body.classList.add('print-vault');
