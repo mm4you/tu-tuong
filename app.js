@@ -200,6 +200,7 @@
     overviewGrid.querySelectorAll('.ov-card').forEach((card) => {
       card.addEventListener('click', () => {
         overview.classList.remove('open');
+        syncModalState();
         goTo(parseInt(card.dataset.idx, 10), true);
       });
     });
@@ -267,6 +268,8 @@
   function exportAllToPDF() {
     clearVaultPrintMode();
     vaultModal?.classList.remove('open');
+    overview.classList.remove('open');
+    syncModalState();
     prepareForPrint();
     if (document.fullscreenElement) {
       document.exitFullscreen?.().finally(() => setTimeout(() => window.print(), 180));
@@ -351,14 +354,31 @@
     document.head.appendChild(vaultPageStyle);
   }
 
+  function syncModalState() {
+    const anyModal = overview.classList.contains('open') || (vaultModal?.classList.contains('open') ?? false);
+    document.body.classList.toggle('modal-open', anyModal);
+  }
+
   // 12. Controls, Keyboard & Touch Swipe
   document.getElementById('btn-prev').addEventListener('click', () => goTo(current - 1));
   document.getElementById('btn-next').addEventListener('click', () => goTo(current + 1));
   document.getElementById('btn-notes').addEventListener('click', () => notesDrawer.classList.toggle('open'));
-  document.getElementById('btn-grid').addEventListener('click', () => overview.classList.toggle('open'));
-  document.getElementById('btn-close-grid').addEventListener('click', () => overview.classList.remove('open'));
-  document.getElementById('btn-vault')?.addEventListener('click', () => vaultModal?.classList.toggle('open'));
-  document.getElementById('btn-close-vault')?.addEventListener('click', () => vaultModal?.classList.remove('open'));
+  document.getElementById('btn-grid').addEventListener('click', () => {
+    overview.classList.toggle('open');
+    syncModalState();
+  });
+  document.getElementById('btn-close-grid').addEventListener('click', () => {
+    overview.classList.remove('open');
+    syncModalState();
+  });
+  document.getElementById('btn-vault')?.addEventListener('click', () => {
+    vaultModal?.classList.toggle('open');
+    syncModalState();
+  });
+  document.getElementById('btn-close-vault')?.addEventListener('click', () => {
+    vaultModal?.classList.remove('open');
+    syncModalState();
+  });
   document.getElementById('btn-vault-pdf')?.addEventListener('click', exportVaultToPDF);
   document.getElementById('btn-vault-txt')?.addEventListener('click', downloadVaultTXT);
   document.getElementById('btn-fs').addEventListener('click', () => {
@@ -376,6 +396,7 @@
       overview.classList.remove('open');
       notesDrawer.classList.remove('open');
       vaultModal?.classList.remove('open');
+      syncModalState();
       return;
     }
     if (lightbox.classList.contains('open') || overview.classList.contains('open') || vaultModal?.classList.contains('open')) return;
@@ -393,8 +414,10 @@
       notesDrawer.classList.toggle('open');
     } else if (e.key.toLowerCase() === 'g') {
       overview.classList.toggle('open');
+      syncModalState();
     } else if (e.key.toLowerCase() === 'k') {
       vaultModal?.classList.toggle('open');
+      syncModalState();
     } else if (e.key.toLowerCase() === 'f') {
       if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
       else document.exitFullscreen?.();
