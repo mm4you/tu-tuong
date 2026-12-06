@@ -2161,10 +2161,13 @@ html, body {
   }
 
   #viewport {
+    position: static !important;
+    inset: auto !important;
     display: block !important;
     width: 1280px !important;
     height: auto !important;
     overflow: visible !important;
+    background: none !important;
   }
 
   #deck {
