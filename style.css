@@ -1986,110 +1986,143 @@ body.modal-open #viewport {
 /* ============================================================================
    SLIDE 17: INTERACTIVE GAME QR CODE (cl.umt.media)
    ============================================================================ */
-.qr-slide-grid {
-  position: relative;
-  z-index: 5;
-  height: 100%;
-  display: grid;
-  grid-template-columns: 1fr 410px;
-  align-items: center;
-  padding: 68px 74px 44px;
-  gap: 48px;
+/* ============================================================================
+   SLIDE 17: INTERACTIVE MINIGAME QR STAGE (LIGHT SYMMETRIC CENTERPIECE)
+   ============================================================================ */
+.slide--qr {
+  background:
+    radial-gradient(circle at 50% 54%, rgba(255, 252, 244, 0.96) 0%, rgba(247, 238, 222, 0.94) 54%, rgba(235, 220, 195, 0.96) 100%);
 }
-.qr-left {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+.qr-center-drum {
+  width: 650px;
+  height: 650px;
+  left: 50%;
+  top: 54%;
+  margin-left: -325px;
+  margin-top: -325px;
+  opacity: 0.13 !important;
 }
-.qr-title {
-  font-family: var(--font-serif);
-  font-size: 50px;
-  font-weight: 700;
-  line-height: 1.16;
-}
-.qr-desc {
-  font-size: 18px;
-  line-height: 1.62;
-  color: rgba(253, 248, 238, 0.94);
-  max-width: 600px;
-  margin-bottom: 28px;
-}
-.qr-desc strong {
-  color: var(--gold-light);
-}
-.qr-url-btn {
-  position: relative;
-  overflow: hidden;
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  padding: 14px 32px;
-  background: linear-gradient(135deg, #fff1b8 0%, #dfa93c 52%, #ab7a1a 100%);
-  color: var(--crimson-velvet);
-  text-decoration: none;
-  font-family: var(--font-serif);
-  font-size: 27px;
-  font-weight: 700;
-  letter-spacing: 0.6px;
-  border: 2px solid #fff6cf;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.65);
-  transition: transform 0.25s var(--ease-out-expo), box-shadow 0.25s ease;
-}
-.qr-url-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 16px 36px rgba(250, 224, 140, 0.28), 0 10px 26px rgba(0, 0, 0, 0.45);
-}
-.qr-url-arrow {
-  font-family: var(--font-sans);
-  font-size: 20px;
-  font-weight: 700;
-  opacity: 0.85;
-}
-.qr-right {
+.qr-side-rule {
+  position: absolute;
+  top: 94px;
+  bottom: 72px;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(196, 152, 62, 0.65) 18%, rgba(196, 152, 62, 0.65) 82%, transparent);
+  z-index: 3;
+  pointer-events: none;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.qr-pedestal {
-  width: 392px;
-  background: linear-gradient(180deg, rgba(64, 5, 9, 0.92), rgba(34, 2, 4, 0.96));
-  border: 2px solid var(--gold-light);
-  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.56), 0 0 0 6px rgba(212, 163, 55, 0.14);
-  overflow: hidden;
+.qr-side-rule--left { left: 56px; }
+.qr-side-rule--right { right: 56px; }
+.qr-side-rule span {
+  width: 9px;
+  height: 9px;
+  background: var(--crimson);
+  border: 1.5px solid var(--gold);
+  transform: rotate(45deg);
+}
+.qr-stage {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  height: calc(100% - 92px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 12px 64px 20px;
   text-align: center;
 }
-.qr-pedestal__hdr {
-  padding: 12px 18px;
-  background: linear-gradient(90deg, var(--crimson-deep), var(--crimson-bright), var(--crimson-deep));
-  border-bottom: 2px solid var(--gold);
-  color: var(--gold-light);
-  font-size: 12px;
+.qr-kicker-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 18px;
+  border: 1px solid rgba(154, 15, 22, 0.32);
+  background: rgba(154, 15, 22, 0.07);
+  color: var(--crimson);
+  font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 1.8px;
+  letter-spacing: 2px;
   text-transform: uppercase;
 }
-.qr-pedestal__mat {
-  margin: 20px 24px 16px;
-  padding: 12px;
-  background: #ffffff;
-  border: 2px solid var(--gold);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+.qr-headline {
+  font-family: var(--font-serif);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.16;
+  color: var(--crimson-deep);
+  letter-spacing: -0.2px;
 }
-.qr-pedestal__mat img {
+.qr-shrine {
+  position: relative;
+  padding: 16px 18px 12px;
+  background: linear-gradient(160deg, #7e0c12 0%, #520509 100%);
+  border: 2px solid var(--gold);
+  box-shadow:
+    0 22px 48px rgba(72, 16, 10, 0.24),
+    0 0 0 6px rgba(212, 163, 55, 0.16),
+    inset 0 0 0 1px rgba(255, 232, 160, 0.35);
+}
+.qr-shrine__corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--gold-light);
+  border-style: solid;
+  pointer-events: none;
+}
+.qr-shrine__corner.tl { top: 6px; left: 6px; border-width: 2px 0 0 2px; }
+.qr-shrine__corner.tr { top: 6px; right: 6px; border-width: 2px 2px 0 0; }
+.qr-shrine__corner.bl { bottom: 6px; left: 6px; border-width: 0 0 2px 2px; }
+.qr-shrine__corner.br { bottom: 6px; right: 6px; border-width: 0 2px 2px 0; }
+.qr-shrine__mat {
+  padding: 10px;
+  background: #ffffff;
+  border: 1.5px solid var(--gold-light);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+.qr-shrine__mat img {
   display: block;
-  width: 316px;
-  height: 316px;
-  margin: 0 auto;
+  width: 268px;
+  height: 268px;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
 }
-.qr-pedestal__foot {
-  padding: 0 18px 18px;
-  font-family: var(--font-sans);
-  font-size: 15.5px;
+.qr-shrine__cap {
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  color: var(--gold-light);
+}
+.qr-domain-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 30px;
+  background: linear-gradient(135deg, var(--crimson-bright), var(--crimson-deep));
+  border: 1.5px solid var(--gold);
+  color: var(--gold-light);
+  text-decoration: none;
+  font-family: var(--font-serif);
+  font-size: 24px;
   font-weight: 700;
   letter-spacing: 0.6px;
-  color: var(--gold-light);
+  box-shadow: 0 10px 24px rgba(102, 10, 14, 0.24);
+  transition: transform 0.22s var(--ease-out-expo), box-shadow 0.22s ease, background 0.22s ease;
+}
+.qr-domain-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(102, 10, 14, 0.34);
+  background: linear-gradient(135deg, #b5131b, #6b080d);
+}
+.qr-domain-btn__arrow {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  opacity: 0.9;
 }
 
 /* ============================================================================
