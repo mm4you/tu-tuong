@@ -434,12 +434,6 @@
 
   introVideo?.addEventListener('ended', () => closeIntro(true));
   document.getElementById('btn-intro')?.addEventListener('click', openIntro);
-  document.getElementById('btn-intro-skip')?.addEventListener('click', () => closeIntro(true));
-  document.getElementById('btn-intro-replay')?.addEventListener('click', () => {
-    if (!introVideo) return;
-    introVideo.currentTime = 0;
-    introVideo.play().catch(() => {});
-  });
 
   // 12. Controls, Keyboard & Touch Swipe
   document.getElementById('btn-prev').addEventListener('click', () => goTo(current - 1));

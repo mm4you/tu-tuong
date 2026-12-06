@@ -2770,18 +2770,3 @@ body.modal-open #viewport {
   object-fit: contain;
   background: #000;
 }
-.intro-controls {
-  position: fixed;
-  right: 28px;
-  bottom: 24px;
-  display: flex;
-  gap: 10px;
-  z-index: 125;
-  opacity: 0.25;
-  transition: opacity 0.25s ease;
-}
-#intro-overlay:hover .intro-controls,
-.intro-controls:hover,
-.intro-controls:focus-within {
-  opacity: 1;
-}
